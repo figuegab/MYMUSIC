@@ -1,0 +1,591 @@
+/* ================= FONTES (Google Fonts) =================
+   Inter ............ texto corrido
+   Anton ............ títulos condensados de impacto (hero, Carti, conexão)
+   Special Elite .... subtítulos com cara de máquina de escrever
+   Caveat ........... "Michael Jackson." manuscrito
+   Bree Serif ....... "Bob Marley." serifado
+   Lora (itálico) ... "Uma voz que atravessa."                              */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bree+Serif&family=Caveat:wght@700&family=Inter:wght@400;500;600&family=Lora:ital@1&family=Special+Elite&display=swap');
+
+/* ================= VARIÁVEIS (cores do projeto) ================= */
+:root {
+  --preto: #0b0b0b;
+  --preto-secao4: #18181a;
+  --vermelho: #e11d2e;
+  --vermelho-claro: #ff4a55;
+  --branco: #f3f0ea;
+  --cinza: #9a9a9a;
+  --creme: #f3ebd8;
+  --texto-escuro: #1c1712;
+  --verde-escuro: #13382a;
+  --verde-bandeira: #3f8f3a;
+  --amarelo: #e2b74f;
+  --vermelho-bandeira: #c0392b;
+
+  --altura-header: 88px;
+}
+
+/* ================= BASE ================= */
+html {
+  /* Faz os links #ancora rolarem suavemente até a seção */
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+  background-color: var(--preto);
+  color: var(--branco);
+  line-height: 1.6;
+}
+
+/* Desconta a altura do header fixo para o título da seção não ficar escondido */
+section {
+  scroll-margin-top: var(--altura-header);
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ================= PEÇAS REUTILIZÁVEIS ================= */
+
+/* Rótulo pequeno em caixa alta: "01 / PLAYBOI CARTI — A RUPTURA" */
+.rotulo {
+  color: var(--vermelho-claro);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rotulo-amarelo {
+  color: var(--amarelo);
+}
+
+.titulo-anton {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 24px;
+}
+
+.subtitulo-maquina {
+  font-family: 'Special Elite', monospace;
+  text-transform: uppercase;
+  font-size: 16px;
+}
+
+.texto-cinza {
+  color: var(--cinza);
+  font-size: 17px;
+  max-width: 600px;
+}
+
+.texto-pequeno {
+  font-size: 14px;
+}
+
+.link-pequeno {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.link-pequeno:hover {
+  color: var(--vermelho-claro);
+}
+
+/* Tracinho horizontal usado antes das tags e acima de títulos */
+.traco {
+  display: inline-block;
+  width: 36px;
+  height: 2px;
+  vertical-align: middle;
+  margin-right: 16px;
+}
+
+.traco-vermelho { background-color: var(--vermelho); }
+.traco-amarelo { background-color: var(--amarelo); }
+
+.traco-grosso {
+  width: 100px;
+  height: 4px;
+}
+
+.linha-tags {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 32px;
+}
+
+/* Linha de cima de cada seção: rótulo à esquerda, tags à direita */
+.topo-secao,
+.rodape-secao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tags-direita {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.rodape-secao {
+  margin-top: 40px;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.rodape-secao p {
+  margin: 0;
+  opacity: 0.75;
+}
+
+.sem-caixa-alta {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Duas colunas: texto + imagem. No celular vira uma coluna (ver media query) */
+.grade {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.grade-invertida {
+  grid-template-columns: 2fr 3fr;
+}
+
+/* Bloco de imagem: se o arquivo não existir, aparece só a cor de fundo + legenda */
+.imagem {
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.legenda-imagem {
+  background-color: rgba(0, 0, 0, 0.6);
+  color: var(--branco);
+  padding: 4px 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.secao {
+  padding: 48px 0;
+}
+
+/* ================= HEADER ================= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--altura-header);
+  background-color: rgba(11, 11, 11, 0.95);
+  z-index: 10;
+}
+
+.header-conteudo {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  text-transform: uppercase;
+}
+
+.marca-nome {
+  font-weight: 600;
+  letter-spacing: 3px;
+  font-size: 15px;
+}
+
+.marca-sub {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--cinza);
+}
+
+.navegacao {
+  display: flex;
+  gap: 64px;
+  font-size: 13px;
+}
+
+.navegacao a {
+  color: var(--cinza);
+}
+
+.navegacao a:hover,
+.navegacao a.ativo {
+  color: var(--branco);
+}
+
+.acoes-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.botao-destaque {
+  background-color: var(--vermelho-claro);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-destaque:hover {
+  background-color: var(--vermelho);
+}
+
+.divisor {
+  width: 1px;
+  height: 28px;
+  background-color: #333;
+}
+
+.link-entrar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.link-entrar:hover {
+  color: var(--vermelho-claro);
+}
+
+/* ================= HERO ================= */
+.hero {
+  padding-top: calc(var(--altura-header) + 64px);
+}
+
+.hero-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 48px;
+  padding-bottom: 72px;
+  border-bottom: 1px solid #262626;
+}
+
+.titulo-hero {
+  font-size: clamp(44px, 6vw, 80px);
+}
+
+.hero-lateral {
+  width: 300px;
+}
+
+.hero-lateral .traco {
+  margin-bottom: 20px;
+}
+
+.titulo-lateral {
+  font-size: 32px;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+/* ================= SEÇÃO 01 — CARTI ================= */
+.secao-carti {
+  background-color: var(--preto);
+}
+
+.titulo-carti {
+  font-size: clamp(72px, 12vw, 170px);
+  line-height: 0.9;
+}
+
+.imagem-carti {
+  aspect-ratio: 9 / 16;
+  max-height: 560px;
+  justify-self: center;
+  background-color: #1a1a1a;
+}
+
+/* ================= SEÇÃO 02 — MICHAEL ================= */
+.secao-michael {
+  background-color: var(--creme);
+  color: var(--texto-escuro);
+}
+
+.secao-michael .rotulo {
+  color: var(--vermelho);
+}
+
+.secao-michael .texto-cinza {
+  color: #6b6358;
+}
+
+.secao-michael .grade {
+  margin-top: 16px;
+}
+
+.titulo-manuscrito {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: clamp(64px, 9vw, 120px);
+  line-height: 0.95;
+  margin: 0 0 24px;
+}
+
+.imagem-michael {
+  aspect-ratio: 1 / 1;
+  background-color: #d9c9a3;
+  border: 1px solid #d6cbb4;
+}
+
+/* ================= SEÇÃO 03 — BOB ================= */
+.secao-bob {
+  background-color: var(--verde-escuro);
+}
+
+.faixa-tricolor {
+  display: flex;
+  height: 4px;
+  margin: 8px 0 24px;
+}
+
+.faixa-tricolor span {
+  flex: 1;
+}
+
+.faixa-tricolor .verde { background-color: var(--verde-bandeira); }
+.faixa-tricolor .amarelo { background-color: var(--amarelo); }
+.faixa-tricolor .vermelho { background-color: var(--vermelho-bandeira); }
+
+.titulo-serifa {
+  font-family: 'Bree Serif', serif;
+  font-weight: 400;
+  color: var(--amarelo);
+  font-size: clamp(56px, 7vw, 84px);
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+
+.subtitulo-italico {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 18px;
+}
+
+.card-referencia {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.capa-pequena {
+  width: 80px;
+  height: 80px;
+  background-size: cover;
+  background-position: center;
+  background-color: #0b2a1d;
+  border: 1px solid var(--amarelo);
+}
+
+.card-referencia p {
+  margin: 0;
+}
+
+.referencia-rotulo {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.referencia-titulo {
+  font-family: 'Bree Serif', serif;
+  color: var(--amarelo);
+  font-size: 22px;
+}
+
+.referencia-sub {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.imagem-bob {
+  aspect-ratio: 3 / 4;
+  max-height: 560px;
+  justify-self: center;
+  background-color: #1d4a32;
+}
+
+/* ================= SEÇÃO 04 — CONEXÃO ================= */
+.secao-conexao {
+  background-color: var(--preto-secao4);
+  padding-bottom: 96px;
+}
+
+.grade-conexao {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 64px;
+}
+
+.titulo-conexao {
+  font-size: clamp(48px, 6vw, 80px);
+}
+
+.relato h3 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.lista-ods {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  font-size: 13px;
+  color: var(--cinza);
+}
+
+.lista-ods li {
+  margin-bottom: 6px;
+}
+
+/* ================= LISTA DE FAIXAS (montada pelo home.js) ================= */
+.lista-faixas {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  max-width: 520px;
+  font-size: 14px;
+}
+
+.faixa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.faixa-acoes {
+  white-space: nowrap;
+}
+
+.faixa-acoes button {
+  background: none;
+  border: 1px solid currentColor;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 3px 10px;
+  margin-left: 6px;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.faixa-acoes button:hover {
+  background-color: var(--vermelho);
+  border-color: var(--vermelho);
+  color: #fff;
+  opacity: 1;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  background-color: #0f0f0f;
+  padding: 40px 0;
+}
+
+.footer-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-titulo {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.footer-sub {
+  font-size: 12px;
+  color: var(--cinza);
+  margin: 0;
+}
+
+.botao-topo {
+  background: none;
+  border: none;
+  color: var(--branco);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ================= RESPONSIVO (telas até 900px) ================= */
+@media (max-width: 900px) {
+  .navegacao,
+  .divisor {
+    display: none;
+  }
+
+  .hero-conteudo,
+  .topo-secao,
+  .rodape-secao,
+  .footer-conteudo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .hero-lateral {
+    width: auto;
+  }
+
+  .grade,
+  .grade-invertida,
+  .grade-conexao {
+    grid-template-columns: 1fr;
+  }
+
+  .imagem-carti,
+  .imagem-bob {
+    width: 100%;
+    max-width: 360px;
+  }
+}

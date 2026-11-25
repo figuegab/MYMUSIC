@@ -1,81 +1,260 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AquaTech | Página Inicial</title>
+    <title>Arquivo Musical | Início</title>
 
-    <script src="./js/sessao.js"></script>
-
-    <link rel="stylesheet" href="./css/estilo.css">
     <link rel="icon" href="./assets/icon/favicon2.ico">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="stylesheet" href="./css/home.css">
+
+    <!-- Funções da página (vetor de faixas, sessão, voltar ao topo) -->
+    <script src="./js/home.js"></script>
 </head>
 
-<body>
-    <div class="header">
-      <div class="container">
-        <h1 class="titulo">AquaTech</h1>
-        <ul class="navbar">
-          <li class="agora">
-            <a href="#">Inicial</a>
-          </li>
-          <li>
-            <a href="simulador.html">Simulador</a>
-          </li>
-          <li>|</li>
-          <li>
-            <a href="login.html">Login</a>
-          </li>
-          <li>
-            <a href="cadastro.html">Cadastro</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  
-    <div class="banner">
-      <div class="container">
-        <p>Preservando <span>hoje</span> para existirem <span>amanhã</span>.</p>
-      </div>
-    </div>
-  
-    <div class="social">
-      <div class="container">
-        <div class="boxes">
-          <div class="box">
-            <img src="assets/imgs/planet-earth_color.png">
-            <h4>Missão</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Et, quas cupiditate asperiores provident magnam
-              vitae illum iusto fugiat atque deleniti nulla sed iure suscipit, laborum, aliquid accusantium cum dicta
-              minima.</p>
-          </div>
-          <div class="box">
-            <img src="assets/imgs/lightbulb_color.png">
-            <h4>Visão</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Et, quas cupiditate asperiores provident magnam
-              vitae illum iusto fugiat atque deleniti nulla sed iure suscipit, laborum, aliquid accusantium cum dicta
-              minima.</p>
-          </div>
-          <div class="box">
-            <img src="assets/imgs/growth_color.png">
-            <h4>Valores</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Et, quas cupiditate asperiores provident magnam
-              vitae illum iusto fugiat atque deleniti nulla sed iure suscipit, laborum, aliquid accusantium cum dicta
-              minima.</p>
-          </div>
+<!-- Ao carregar a página: monta as listas de faixas e confere se há usuário logado -->
+<body onload="iniciarHome()">
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <div class="container header-conteudo">
+            <a href="#inicio" class="marca">
+                <span class="marca-nome">Arquivo Musical</span>
+                <span class="marca-sub">Um projeto pessoal</span>
+            </a>
+
+            <nav class="navegacao">
+                <a href="#inicio" class="ativo">Início</a>
+                <a href="#artistas">Artistas</a>
+                <a href="#conexao">Conexão</a>
+            </nav>
+
+            <div class="acoes-header">
+                <button class="botao-destaque" onclick="irParaAreaLogada()">Minha conexão ↗</button>
+                <span class="divisor"></span>
+                <!-- O texto deste link muda para o nome do usuário se ele estiver logado (home.js) -->
+                <a href="login.html" class="link-entrar">
+                    <!-- Ícone de usuário desenhado em SVG (círculo = cabeça, curva = ombros) -->
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                    <span id="texto_entrar">Entrar</span>
+                </a>
+            </div>
         </div>
-      </div>
-    </div>
-  
-    <div class="footer">
-      <div class="container">
-        <h4>Feito com amor por aluno &hearts; SPTech &copy; 2023-2026</h4>
-      </div>
-    </div>
-  </body>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section id="inicio" class="hero">
+        <div class="container hero-conteudo">
+            <div class="hero-principal">
+                <p class="rotulo">Um espaço para quem vive música</p>
+                <h1 class="titulo-anton titulo-hero">Suas músicas.<br>Novas conexões.</h1>
+                <p class="texto-cinza">
+                    Um espaço para compartilhar suas músicas favoritas e conhecer meus artistas
+                    favoritos. Aqui, você pode curtir faixas, comentar e trocar impressões sobre
+                    o que está ouvindo.
+                </p>
+                <a href="#artistas" class="link-pequeno">Conheça os artistas ↓</a>
+            </div>
+
+            <aside class="hero-lateral">
+                <span class="traco traco-vermelho"></span>
+                <p class="titulo-anton titulo-lateral">Não é só<br>sobre ouvir.<br>É sobre trocar.</p>
+                <p class="texto-cinza texto-pequeno">Uma música. Uma opinião.<br>Uma nova conversa.</p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO 01 — PLAYBOI CARTI ================= -->
+    <section id="artistas" class="secao secao-carti">
+        <div class="container">
+            <div class="grade">
+                <div class="secao-texto">
+                    <p class="rotulo">01 / Playboi Carti — A ruptura</p>
+                    <h2 class="titulo-anton titulo-carti">Playboi<br>Carti.</h2>
+                    <p class="subtitulo-maquina">O som como atitude.</p>
+                    <p class="texto-cinza">
+                        Voz como textura, graves em primeiro plano e uma presença que rompe
+                        padrões. Playboi Carti representa o lado mais intenso e experimental
+                        deste encontro musical, com <strong>Kanye West</strong> como menção
+                        honrosa: referência de vanguarda e produção na música negra.
+                    </p>
+                    <p class="linha-tags">
+                        <span class="traco traco-vermelho"></span>
+                        Trap &nbsp;/&nbsp; Rage &nbsp;/&nbsp; Experimentação
+                    </p>
+
+                    <!-- Lista preenchida pelo JavaScript a partir do vetor "faixas" -->
+                    <ul class="lista-faixas" id="faixas_carti"></ul>
+                </div>
+
+                <!-- Troque a imagem em: public/assets/imgs/home/carti.jpg -->
+                <div class="imagem imagem-carti" style="background-image: url('./assets/imgs/home/carti.jpg');">
+                    <span class="legenda-imagem">Estética Opium</span>
+                </div>
+            </div>
+
+            <div class="rodape-secao">
+                <p>Três artistas. Diferentes formas de sentir a música.</p>
+                <a href="#michael" class="link-pequeno">Continue explorando ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO 02 — MICHAEL JACKSON ================= -->
+    <section id="michael" class="secao secao-michael">
+        <div class="container">
+            <div class="topo-secao">
+                <p class="rotulo">02 / Michael Jackson</p>
+                <p class="tags-direita">Pop / Soul / Disco</p>
+            </div>
+
+            <div class="grade grade-invertida">
+                <!-- Troque a imagem em: public/assets/imgs/home/off-the-wall.jpg -->
+                <div class="imagem imagem-michael" style="background-image: url('./assets/imgs/home/off-the-wall.jpg');">
+                    <span class="legenda-imagem">Off the Wall — 1979</span>
+                </div>
+
+                <div class="secao-texto">
+                    <h2 class="titulo-manuscrito">Michael<br>Jackson.</h2>
+                    <p class="subtitulo-maquina">O movimento que fica.</p>
+                    <p class="texto-cinza">
+                        Da pulsação do disco ao impacto do pop, Michael Jackson une voz, dança e
+                        presença. Em <em>Off the Wall</em>, groove, soul e disco se encontram:
+                        uma referência em ritmo, performance e reinvenção.
+                    </p>
+                    <p class="linha-tags">
+                        <span class="traco traco-vermelho"></span>
+                        Ritmo. Performance. Reinvenção.
+                    </p>
+
+                    <ul class="lista-faixas" id="faixas_michael"></ul>
+                </div>
+            </div>
+
+            <div class="rodape-secao">
+                <p class="sem-caixa-alta">Off the Wall: o groove como ponto de encontro.</p>
+                <p>Referência musical / 02</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO 03 — BOB MARLEY ================= -->
+    <section id="bob" class="secao secao-bob">
+        <div class="container">
+            <!-- Faixa tricolor no topo da seção -->
+            <div class="faixa-tricolor">
+                <span class="verde"></span>
+                <span class="amarelo"></span>
+                <span class="vermelho"></span>
+            </div>
+
+            <div class="topo-secao">
+                <p class="rotulo rotulo-amarelo">03 / Bob Marley</p>
+                <p class="tags-direita">Reggae / Mensagem / Liberdade</p>
+            </div>
+
+            <div class="grade">
+                <div class="secao-texto">
+                    <h2 class="titulo-serifa">Bob<br>Marley.</h2>
+                    <p class="subtitulo-italico">Uma voz que atravessa.</p>
+                    <p>
+                        No reggae de Bob Marley, a música encontra mensagem, identidade e
+                        resistência. Canções que atravessam gerações e aproximam pessoas.
+                    </p>
+                    <p class="linha-tags">
+                        <span class="traco traco-amarelo"></span>
+                        Raízes. Resistência. Conexão.
+                    </p>
+
+                    <!-- Card de referência: capa pequena + texto -->
+                    <div class="card-referencia">
+                        <!-- Troque a imagem em: public/assets/imgs/home/legend.jpg -->
+                        <div class="capa-pequena" style="background-image: url('./assets/imgs/home/legend.jpg');"></div>
+                        <div>
+                            <p class="referencia-rotulo">Referência visual</p>
+                            <p class="referencia-titulo">Legend</p>
+                            <p class="referencia-sub">Bob Marley &amp; The Wailers</p>
+                        </div>
+                    </div>
+
+                    <ul class="lista-faixas" id="faixas_bob"></ul>
+                </div>
+
+                <!-- Troque a imagem em: public/assets/imgs/home/bob.jpg -->
+                <div class="imagem imagem-bob" style="background-image: url('./assets/imgs/home/bob.jpg');">
+                    <span class="legenda-imagem">Bob Marley</span>
+                </div>
+            </div>
+
+            <div class="rodape-secao">
+                <p class="sem-caixa-alta">Raízes profundas. Uma mensagem que permanece.</p>
+                <p>Referência musical / 03</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO 04 — MINHA CONEXÃO ================= -->
+    <section id="conexao" class="secao secao-conexao">
+        <div class="container">
+            <div class="topo-secao">
+                <p class="rotulo">04 / Minha conexão</p>
+                <p class="tags-direita">Por trás do projeto</p>
+            </div>
+
+            <div class="grade grade-conexao">
+                <div>
+                    <h2 class="titulo-anton titulo-conexao">Além do som.<br>A minha<br>conexão.</h2>
+                    <span class="traco traco-vermelho traco-grosso"></span>
+                </div>
+
+                <div class="relato">
+                    <p class="rotulo">Relato pessoal</p>
+                    <h3>A música negra chegou até mim pela minha mãe.</h3>
+                    <p class="texto-cinza">
+                        Mulher negra, filha de um homem negro, crescida em comunidade e
+                        professora, ela sempre esteve envolvida nas pautas raciais. Foi ela quem
+                        me apresentou, desde pequeno, ao samba, ao reggae, à MPB e,
+                        principalmente, ao rap.
+                    </p>
+                    <p class="texto-cinza">
+                        Hoje essa cultura vibra nos meus ouvidos todos os dias. Carti e a estética
+                        Opium, Michael Jackson em <em>Off the Wall</em> e Bob Marley são três
+                        formas diferentes dessa mesma raiz.
+                    </p>
+                    <p class="texto-cinza">
+                        Este projeto também faz parte da minha trajetória na SPTech. Recomeçar do
+                        zero em uma nova faculdade não foi simples, e nesse caminho perdi o Hulk,
+                        meu cachorro, que me mostrou o peso da responsabilidade de me desenvolver.
+                        Minha gratidão vai para a minha mãe, para a minha família e para ele.
+                    </p>
+
+                    <!-- ODS da ONU relacionados ao projeto -->
+                    <ul class="lista-ods">
+                        <li>ODS 4 — Educação de qualidade</li>
+                        <li>ODS 10 — Redução das desigualdades</li>
+                        <li>ODS 3 — Saúde e bem-estar</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer-conteudo">
+            <div>
+                <p class="footer-titulo">Projeto pessoal de música</p>
+                <p class="footer-sub">Três universos musicais · Projeto Individual SPTech 2026.2</p>
+            </div>
+            <button class="link-pequeno botao-topo" onclick="voltarAoTopo()">Voltar ao topo ↑</button>
+        </div>
+    </footer>
+
+</body>
 
 </html>
