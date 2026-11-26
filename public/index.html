@@ -27,7 +27,8 @@
 
             <nav class="navegacao">
                 <a href="#inicio" class="ativo">Início</a>
-                <a href="#artistas">Artistas</a>
+                <!-- Sorteia um dos 3 artistas (home.js). O "return" repassa o false da função e cancela o href -->
+                <a href="#artistas" onclick="return irParaArtistaAleatorio()">Artistas</a>
                 <a href="#conexao">Conexão</a>
             </nav>
 
@@ -58,7 +59,7 @@
                     favoritos. Aqui, você pode curtir faixas, comentar e trocar impressões sobre
                     o que está ouvindo.
                 </p>
-                <a href="#artistas" class="link-pequeno">Conheça os artistas ↓</a>
+                <a href="#playboi" class="link-pequeno">Conheça os artistas ↓</a>
             </div>
 
             <aside class="hero-lateral">
@@ -70,7 +71,7 @@
     </section>
 
     <!-- ================= SEÇÃO 01 — PLAYBOI CARTI ================= -->
-    <section id="artistas" class="secao secao-carti">
+    <section id="playboi" class="secao secao-carti">
         <div class="container">
             <div class="grade">
                 <div class="secao-texto">
@@ -92,9 +93,9 @@
                     <ul class="lista-faixas" id="faixas_carti"></ul>
                 </div>
 
-                <!-- Troque a imagem em: public/assets/imgs/home/carti.jpg -->
+                <!-- Imagem em: public/assets/imgs/home/carti.jpg -->
                 <div class="imagem imagem-carti" style="background-image: url('./assets/imgs/home/carti.jpg');">
-                    <span class="legenda-imagem">Estética Opium</span>
+                    <span class="legenda-imagem">Die Lit — 2018</span>
                 </div>
             </div>
 
@@ -114,8 +115,8 @@
             </div>
 
             <div class="grade grade-invertida">
-                <!-- Troque a imagem em: public/assets/imgs/home/off-the-wall.jpg -->
-                <div class="imagem imagem-michael" style="background-image: url('./assets/imgs/home/off-the-wall.jpg');">
+                <!-- Imagem em: public/assets/imgs/home/michael.jpg -->
+                <div class="imagem imagem-michael" style="background-image: url('./assets/imgs/home/michael.jpg');">
                     <span class="legenda-imagem">Off the Wall — 1979</span>
                 </div>
 
@@ -170,24 +171,12 @@
                         <span class="traco traco-amarelo"></span>
                         Raízes. Resistência. Conexão.
                     </p>
-
-                    <!-- Card de referência: capa pequena + texto -->
-                    <div class="card-referencia">
-                        <!-- Troque a imagem em: public/assets/imgs/home/legend.jpg -->
-                        <div class="capa-pequena" style="background-image: url('./assets/imgs/home/legend.jpg');"></div>
-                        <div>
-                            <p class="referencia-rotulo">Referência visual</p>
-                            <p class="referencia-titulo">Legend</p>
-                            <p class="referencia-sub">Bob Marley &amp; The Wailers</p>
-                        </div>
-                    </div>
-
                     <ul class="lista-faixas" id="faixas_bob"></ul>
                 </div>
 
-                <!-- Troque a imagem em: public/assets/imgs/home/bob.jpg -->
+                <!-- Imagem em: public/assets/imgs/home/bob.jpg -->
                 <div class="imagem imagem-bob" style="background-image: url('./assets/imgs/home/bob.jpg');">
-                    <span class="legenda-imagem">Bob Marley</span>
+                    <span class="legenda-imagem">Legend — 1984</span>
                 </div>
             </div>
 
@@ -222,8 +211,8 @@
                         principalmente, ao rap.
                     </p>
                     <p class="texto-cinza">
-                        Hoje essa cultura vibra nos meus ouvidos todos os dias. Carti e a estética
-                        Opium, Michael Jackson em <em>Off the Wall</em> e Bob Marley são três
+                        Hoje essa cultura vibra nos meus ouvidos todos os dias. Carti,
+                        Michael Jackson e Bob Marley são três
                         formas diferentes dessa mesma raiz.
                     </p>
                     <p class="texto-cinza">
@@ -232,13 +221,6 @@
                         meu cachorro, que me mostrou o peso da responsabilidade de me desenvolver.
                         Minha gratidão vai para a minha mãe, para a minha família e para ele.
                     </p>
-
-                    <!-- ODS da ONU relacionados ao projeto -->
-                    <ul class="lista-ods">
-                        <li>ODS 4 — Educação de qualidade</li>
-                        <li>ODS 10 — Redução das desigualdades</li>
-                        <li>ODS 3 — Saúde e bem-estar</li>
-                    </ul>
                 </div>
             </div>
         </div>

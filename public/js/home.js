@@ -1,47 +1,5 @@
-// ===================================================================
-// home.js — funções da página inicial (index.html)
-// ===================================================================
-
-// Vetor de objetos com as faixas exibidas na Home.
-// Por enquanto os dados estão fixos aqui. Depois, eles podem vir do banco
-// com um fetch("/musicas/listar"), seguindo o padrão route -> controller -> model.
-var faixas = [
-    { artista: "carti", titulo: "Sky", album: "Whole Lotta Red" },
-    { artista: "carti", titulo: "Stop Breathing", album: "Whole Lotta Red" },
-    { artista: "carti", titulo: "Magnolia", album: "Playboi Carti" },
-
-    { artista: "michael", titulo: "Don't Stop 'Til You Get Enough", album: "Off the Wall" },
-    { artista: "michael", titulo: "Rock with You", album: "Off the Wall" },
-    { artista: "michael", titulo: "Off the Wall", album: "Off the Wall" },
-
-    { artista: "bob", titulo: "Redemption Song", album: "Legend" },
-    { artista: "bob", titulo: "Could You Be Loved", album: "Legend" },
-    { artista: "bob", titulo: "Is This Love", album: "Legend" }
-];
-
-// Chamada no onload do <body>
 function iniciarHome() {
-    exibirFaixas();
     atualizarLinkEntrar();
-}
-
-// Percorre o vetor "faixas" com um for e coloca cada faixa
-// na lista (<ul>) do artista correspondente: faixas_carti, faixas_michael ou faixas_bob
-function exibirFaixas() {
-    for (var i = 0; i < faixas.length; i++) {
-        var faixa = faixas[i];
-        var lista = document.getElementById("faixas_" + faixa.artista);
-
-        lista.innerHTML += `
-            <li class="faixa">
-                <span><strong>${faixa.titulo}</strong> — ${faixa.album}</span>
-                <span class="faixa-acoes">
-                    <button onclick="curtirFaixa(${i})">♥ Curtir</button>
-                    <button onclick="comentarFaixa(${i})">Comentar</button>
-                </span>
-            </li>
-        `;
-    }
 }
 
 // Verifica se existe usuário logado (dados gravados no sessionStorage pelo login.html)
@@ -90,6 +48,26 @@ function comentarFaixa(indice) {
         // Futuro: fetch("/comentarios/cadastrar", { method: "POST", ... })
         window.location = "biblioteca.html";
     }
+}
+
+// Link "Artistas" do menu: sorteia uma das 3 seções de artista,
+// cada uma com 1/3 de chance (33,333%)
+function irParaArtistaAleatorio() {
+    // Vetor com os ids das seções no index.html
+    var secoesArtistas = ["playboi", "michael", "bob"];
+
+    // Math.random() gera um número de 0 até 0,999...
+    // Multiplicando por 3 (tamanho do vetor) fica entre 0 e 2,999...
+    // Math.floor arredonda para baixo: resultado 0, 1 ou 2, cada um com a mesma chance
+    var indiceSorteado = Math.floor(Math.random() * secoesArtistas.length);
+
+    // Pega a seção sorteada e rola a página até ela, de forma suave
+    // (o scroll-margin-top do CSS desconta a altura do header fixo)
+    var secaoSorteada = document.getElementById(secoesArtistas[indiceSorteado]);
+    secaoSorteada.scrollIntoView({ behavior: "smooth" });
+
+    // Impede o link de seguir o href="#artistas" original
+    return false;
 }
 
 // Botão do footer: rola a página até o topo de forma suave

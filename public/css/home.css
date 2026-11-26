@@ -21,7 +21,6 @@
   --verde-bandeira: #3f8f3a;
   --amarelo: #e2b74f;
   --vermelho-bandeira: #c0392b;
-
   --altura-header: 88px;
 }
 
@@ -332,10 +331,9 @@ a {
   line-height: 0.9;
 }
 
+/* Capas de álbum são quadradas: aspect-ratio 1/1 mostra a capa inteira, sem cortar */
 .imagem-carti {
-  aspect-ratio: 9 / 16;
-  max-height: 560px;
-  justify-self: center;
+  aspect-ratio: 1 / 1;
   background-color: #1a1a1a;
 }
 
@@ -443,10 +441,9 @@ a {
 }
 
 .imagem-bob {
-  aspect-ratio: 3 / 4;
-  max-height: 560px;
-  justify-self: center;
+  aspect-ratio: 1 / 1;
   background-color: #1d4a32;
+  border: 1px solid var(--amarelo);
 }
 
 /* ================= SEÇÃO 04 — CONEXÃO ================= */
