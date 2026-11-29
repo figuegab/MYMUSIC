@@ -1,11 +1,187 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title></title>
+
+    <title>Arquivo Musical | Biblioteca</title>
+
+    <!-- validarSessao() e limparSessao() -->
+    <script src="./js/sessao.js"></script>
+
+    <!-- home.css: cores, fontes, header e footer / area.css: páginas logadas -->
+    <link rel="stylesheet" href="./css/home.css" />
+    <link rel="stylesheet" href="./css/area.css" />
 </head>
-<body>
-    
+
+<!-- Ao carregar: confere se está logado e monta a lista de músicas -->
+<body onload="carregarBiblioteca()">
+
+    <!-- ================= HEADER (área logada) ================= -->
+    <header class="header">
+        <div class="container header-conteudo">
+            <a href="index.html" class="marca">
+                <span class="marca-nome">Arquivo Musical</span>
+                <span class="marca-sub">Um projeto pessoal</span>
+            </a>
+
+            <nav class="navegacao">
+                <a href="index.html">Início</a>
+                <a href="biblioteca.html" class="ativo">Biblioteca</a>
+                <a href="dashboard.html">Dashboard</a>
+            </nav>
+
+            <div class="acoes-header">
+                <!-- validarSessao() escreve o nome do usuário aqui -->
+                <span id="b_usuario" class="nome-usuario"></span>
+                <span class="divisor"></span>
+                <button class="botao-sair" onclick="limparSessao()">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= BIBLIOTECA ================= -->
+    <main class="area">
+        <div class="container">
+            <p class="rotulo">Biblioteca / <span id="qtd_faixas">0</span> faixas</p>
+            <h1 class="titulo-area">Escolhidas por mim. Descobertas por você.</h1>
+            <p class="texto-cinza">Toque no coração para curtir. Cada curtida soma minutos ouvidos na sua dashboard.</p>
+
+            <!-- Cabeçalho da tabela de faixas -->
+            <div class="linha-faixa cabecalho-faixas">
+                <span>#</span>
+                <span></span>
+                <span>Faixa / Artista</span>
+                <span>Álbum</span>
+                <span>Duração</span>
+                <span>♥</span>
+            </div>
+
+            <!-- Lista preenchida pelo JavaScript (função exibirMusicas) -->
+            <div id="lista_musicas"></div>
+
+            <!-- Resumo calculado a partir das curtidas -->
+            <p class="resumo-curtidas" id="resumo_curtidas"></p>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer-conteudo">
+            <div>
+                <p class="footer-titulo">Projeto pessoal de música</p>
+                <p class="footer-sub">Três universos musicais · Projeto Individual SPTech 2026.2</p>
+            </div>
+        </div>
+    </footer>
+
 </body>
+
 </html>
+
+<script>
+
+    // Vetor TEMPORÁRIO com as mesmas colunas da tabela "musica" do banco.
+    // Quando a rota existir, ele será substituído por fetch("/musicas/listar").
+    var musicas = [
+        { idMusica: 1, titulo: "Magnolia", artista: "Playboi Carti", album: "Playboi Carti", duracao: 181, capa: "assets/imgs/home/carti.jpg" },
+        { idMusica: 2, titulo: "Sky", artista: "Playboi Carti", album: "Whole Lotta Red", duracao: 193, capa: "assets/imgs/home/carti.jpg" },
+        { idMusica: 3, titulo: "Don't Stop 'Til You Get Enough", artista: "Michael Jackson", album: "Off the Wall", duracao: 365, capa: "assets/imgs/home/michael.jpg" },
+        { idMusica: 4, titulo: "Rock with You", artista: "Michael Jackson", album: "Off the Wall", duracao: 220, capa: "assets/imgs/home/michael.jpg" },
+        { idMusica: 5, titulo: "Three Little Birds", artista: "Bob Marley & The Wailers", album: "Legend", duracao: 180, capa: "assets/imgs/home/bob.jpg" },
+        { idMusica: 6, titulo: "Is This Love", artista: "Bob Marley & The Wailers", album: "Legend", duracao: 232, capa: "assets/imgs/home/bob.jpg" }
+    ];
+
+    // Vetor com os ids das músicas que o usuário curtiu.
+    // Por enquanto começa vazio; depois virá do banco (tabela curtida).
+    var curtidas = [];
+
+    function carregarBiblioteca() {
+        validarSessao();
+        exibirMusicas();
+    }
+
+    // Converte segundos em "m:ss". Ex.: 193 -> 3 minutos e 13 segundos -> "3:13"
+    function formatarDuracao(segundos) {
+        var minutos = Math.floor(segundos / 60); // parte inteira da divisão
+        var resto = segundos % 60;               // o que sobra da divisão = segundos
+
+        if (resto < 10) {
+            resto = "0" + resto; // 5 segundos vira "05"
+        }
+
+        return minutos + ":" + resto;
+    }
+
+    // Monta uma linha para cada música do vetor
+    function exibirMusicas() {
+        var lista = document.getElementById("lista_musicas");
+        lista.innerHTML = "";
+
+        for (var i = 0; i < musicas.length; i++) {
+            var musica = musicas[i];
+
+            // Se o id da música está no vetor de curtidas, o coração aparece cheio
+            var curtida = curtidas.indexOf(musica.idMusica) != -1;
+
+            var classeCoracao;
+            var coracao;
+            if (curtida) {
+                classeCoracao = "botao-coracao curtido";
+                coracao = "♥";
+            } else {
+                classeCoracao = "botao-coracao";
+                coracao = "♡";
+            }
+
+            lista.innerHTML += `
+                <div class="linha-faixa">
+                    <span class="numero-faixa">${i + 1}</span>
+                    <img class="capa-faixa" src="${musica.capa}" alt="Capa de ${musica.album}">
+                    <span>
+                        <strong>${musica.titulo}</strong><br>
+                        <span class="artista-faixa">${musica.artista}</span>
+                    </span>
+                    <span class="album-faixa">${musica.album}</span>
+                    <span>${formatarDuracao(musica.duracao)}</span>
+                    <button class="${classeCoracao}" onclick="alternarCurtida(${musica.idMusica})">${coracao}</button>
+                </div>
+            `;
+        }
+
+        document.getElementById("qtd_faixas").innerHTML = musicas.length;
+        atualizarResumo();
+    }
+
+    // Curte ou descurte: se o id já está no vetor, tira; se não está, coloca.
+    // Por enquanto só muda a tela. Depois, cada caso fará um fetch para a API.
+    function alternarCurtida(idMusica) {
+        var posicao = curtidas.indexOf(idMusica);
+
+        if (posicao == -1) {
+            curtidas.push(idMusica);       // futuro: fetch("/curtidas/curtir")
+        } else {
+            curtidas.splice(posicao, 1);   // futuro: fetch("/curtidas/descurtir")
+        }
+
+        exibirMusicas();
+    }
+
+    // Soma a duração das músicas curtidas e mostra em minutos
+    function atualizarResumo() {
+        var totalSegundos = 0;
+
+        for (var i = 0; i < musicas.length; i++) {
+            if (curtidas.indexOf(musicas[i].idMusica) != -1) {
+                totalSegundos += musicas[i].duracao;
+            }
+        }
+
+        var totalMinutos = Math.round(totalSegundos / 60);
+
+        document.getElementById("resumo_curtidas").innerHTML =
+            "Você curtiu " + curtidas.length + " faixa(s) · " + totalMinutos + " minuto(s) ouvidos";
+    }
+
+</script>

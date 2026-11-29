@@ -1,0 +1,113 @@
+/* ===================================================================
+   area.css — páginas da área logada (Biblioteca e Dashboard)
+   Usa as variáveis, fontes, header e footer de home.css
+   (por isso home.css precisa ser carregado ANTES deste arquivo)
+   =================================================================== */
+
+/* Conteúdo começa abaixo do header fixo */
+.area {
+  min-height: 100vh;
+  padding: calc(var(--altura-header) + 48px) 0 64px;
+  box-sizing: border-box;
+}
+
+.titulo-area {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+/* ================= HEADER LOGADO ================= */
+.nome-usuario {
+  font-size: 13px;
+  color: var(--cinza);
+}
+
+.botao-sair {
+  background: none;
+  border: 1px solid #3a3a3a;
+  color: var(--branco);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.botao-sair:hover {
+  border-color: var(--vermelho-claro);
+  color: var(--vermelho-claro);
+}
+
+/* ================= LISTA DE FAIXAS ================= */
+
+/* Cada linha é uma grade de 6 colunas: # | capa | faixa | álbum | duração | coração */
+.linha-faixa {
+  display: grid;
+  grid-template-columns: 40px 56px 1fr 180px 80px 48px;
+  gap: 16px;
+  align-items: center;
+  background-color: var(--preto-secao4);
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+
+.cabecalho-faixas {
+  background: none;
+  margin-top: 40px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--cinza);
+}
+
+.numero-faixa {
+  color: var(--cinza);
+}
+
+.capa-faixa {
+  width: 56px;
+  height: 56px;
+  object-fit: cover; /* corta a imagem para caber no quadrado sem distorcer */
+}
+
+.artista-faixa,
+.album-faixa {
+  font-size: 13px;
+  color: var(--cinza);
+}
+
+.botao-coracao {
+  background: none;
+  border: none;
+  color: var(--vermelho-claro);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.botao-coracao:hover {
+  transform: scale(1.15);
+}
+
+.resumo-curtidas {
+  margin-top: 24px;
+  color: var(--cinza);
+  font-size: 14px;
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 900px) {
+  /* No celular some a coluna do álbum */
+  .linha-faixa {
+    grid-template-columns: 28px 48px 1fr 56px 40px;
+  }
+
+  .album-faixa,
+  .cabecalho-faixas span:nth-child(4) {
+    display: none;
+  }
+
+  .capa-faixa {
+    width: 48px;
+    height: 48px;
+  }
+}
