@@ -479,47 +479,6 @@ a {
   margin-bottom: 6px;
 }
 
-/* ================= LISTA DE FAIXAS (montada pelo home.js) ================= */
-.lista-faixas {
-  list-style: none;
-  padding: 0;
-  margin: 32px 0 0;
-  max-width: 520px;
-  font-size: 14px;
-}
-
-.faixa {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
-}
-
-.faixa-acoes {
-  white-space: nowrap;
-}
-
-.faixa-acoes button {
-  background: none;
-  border: 1px solid currentColor;
-  color: inherit;
-  font-family: inherit;
-  font-size: 12px;
-  padding: 3px 10px;
-  margin-left: 6px;
-  cursor: pointer;
-  opacity: 0.8;
-}
-
-.faixa-acoes button:hover {
-  background-color: var(--vermelho);
-  border-color: var(--vermelho);
-  color: #fff;
-  opacity: 1;
-}
-
 /* ================= FOOTER ================= */
 .footer {
   background-color: #0f0f0f;

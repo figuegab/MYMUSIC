@@ -28,28 +28,6 @@ function irParaAreaLogada() {
     }
 }
 
-// Curtir e comentar só funcionam para quem está logado.
-// Quando as rotas existirem, aqui entrará o fetch para a API.
-function curtirFaixa(indice) {
-    if (!usuarioEstaLogado()) {
-        alert("Entre na sua conta para curtir \"" + faixas[indice].titulo + "\".");
-        window.location = "login.html";
-    } else {
-        // Futuro: fetch("/curtidas/curtir", { method: "POST", ... })
-        window.location = "biblioteca.html";
-    }
-}
-
-function comentarFaixa(indice) {
-    if (!usuarioEstaLogado()) {
-        alert("Entre na sua conta para comentar \"" + faixas[indice].titulo + "\".");
-        window.location = "login.html";
-    } else {
-        // Futuro: fetch("/comentarios/cadastrar", { method: "POST", ... })
-        window.location = "biblioteca.html";
-    }
-}
-
 // Link "Artistas" do menu: sorteia uma das 3 seções de artista,
 // cada uma com 1/3 de chance (33,333%)
 function irParaArtistaAleatorio() {

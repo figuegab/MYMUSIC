@@ -10,11 +10,11 @@
     <link rel="icon" href="./assets/icon/favicon2.ico">
     <link rel="stylesheet" href="./css/home.css">
 
-    <!-- Funções da página (vetor de faixas, sessão, voltar ao topo) -->
+    <!-- Funções da página (sessão, sorteio de artista, voltar ao topo) -->
     <script src="./js/home.js"></script>
 </head>
 
-<!-- Ao carregar a página: monta as listas de faixas e confere se há usuário logado -->
+<!-- Ao carregar a página: confere se há usuário logado -->
 <body onload="iniciarHome()">
 
     <!-- ================= HEADER ================= -->
@@ -52,21 +52,19 @@
     <section id="inicio" class="hero">
         <div class="container hero-conteudo">
             <div class="hero-principal">
-                <p class="rotulo">Um espaço para quem vive música</p>
+                <p class="rotulo">Um espaço para compartilhar e conhecer músicas</p>
                 <h1 class="titulo-anton titulo-hero">Suas músicas.<br>Novas conexões.</h1>
                 <p class="texto-cinza">
                     Um espaço para compartilhar suas músicas favoritas e conhecer meus artistas
-                    favoritos. Aqui, você pode curtir faixas, comentar e trocar impressões sobre
-                    o que está ouvindo.
+                    favoritos. Aqui, você pode curtir faixas, comentar e contar seus minutos ouvidos
                 </p>
-                <a href="#playboi" class="link-pequeno">Conheça os artistas ↓</a>
             </div>
 
-            <aside class="hero-lateral">
+            <!-- <aside class="hero-lateral">
                 <span class="traco traco-vermelho"></span>
                 <p class="titulo-anton titulo-lateral">Não é só<br>sobre ouvir.<br>É sobre trocar.</p>
                 <p class="texto-cinza texto-pequeno">Uma música. Uma opinião.<br>Uma nova conversa.</p>
-            </aside>
+            </aside> -->
         </div>
     </section>
 
@@ -75,33 +73,26 @@
         <div class="container">
             <div class="grade">
                 <div class="secao-texto">
-                    <p class="rotulo">01 / Playboi Carti — A ruptura</p>
+                    <p class="rotulo">Favoritos 01 / Playboi Carti</p>
                     <h2 class="titulo-anton titulo-carti">Playboi<br>Carti.</h2>
-                    <p class="subtitulo-maquina">O som como atitude.</p>
+                    <!-- <p class="subtitulo-maquina">O som como atitude.</p> -->
                     <p class="texto-cinza">
                         Voz como textura, graves em primeiro plano e uma presença que rompe
                         padrões. Playboi Carti representa o lado mais intenso e experimental
                         deste encontro musical, com <strong>Kanye West</strong> como menção
-                        honrosa: referência de vanguarda e produção na música negra.
+                        honrosa
                     </p>
                     <p class="linha-tags">
                         <span class="traco traco-vermelho"></span>
                         Trap &nbsp;/&nbsp; Rage &nbsp;/&nbsp; Experimentação
                     </p>
 
-                    <!-- Lista preenchida pelo JavaScript a partir do vetor "faixas" -->
-                    <ul class="lista-faixas" id="faixas_carti"></ul>
                 </div>
 
                 <!-- Imagem em: public/assets/imgs/home/carti.jpg -->
                 <div class="imagem imagem-carti" style="background-image: url('./assets/imgs/home/carti.jpg');">
                     <span class="legenda-imagem">Die Lit — 2018</span>
                 </div>
-            </div>
-
-            <div class="rodape-secao">
-                <p>Três artistas. Diferentes formas de sentir a música.</p>
-                <a href="#michael" class="link-pequeno">Continue explorando ↓</a>
             </div>
         </div>
     </section>
@@ -110,8 +101,7 @@
     <section id="michael" class="secao secao-michael">
         <div class="container">
             <div class="topo-secao">
-                <p class="rotulo">02 / Michael Jackson</p>
-                <p class="tags-direita">Pop / Soul / Disco</p>
+                <p class="rotulo">Favoritos 02 / Michael Jackson</p>
             </div>
 
             <div class="grade grade-invertida">
@@ -130,16 +120,10 @@
                     </p>
                     <p class="linha-tags">
                         <span class="traco traco-vermelho"></span>
-                        Ritmo. Performance. Reinvenção.
+                        Pop / Soul / Disco
                     </p>
 
-                    <ul class="lista-faixas" id="faixas_michael"></ul>
                 </div>
-            </div>
-
-            <div class="rodape-secao">
-                <p class="sem-caixa-alta">Off the Wall: o groove como ponto de encontro.</p>
-                <p>Referência musical / 02</p>
             </div>
         </div>
     </section>
@@ -155,8 +139,7 @@
             </div>
 
             <div class="topo-secao">
-                <p class="rotulo rotulo-amarelo">03 / Bob Marley</p>
-                <p class="tags-direita">Reggae / Mensagem / Liberdade</p>
+                <p class="rotulo rotulo-amarelo">Favoritos 03 / Bob Marley</p>
             </div>
 
             <div class="grade">
@@ -169,20 +152,14 @@
                     </p>
                     <p class="linha-tags">
                         <span class="traco traco-amarelo"></span>
-                        Raízes. Resistência. Conexão.
+                        Reggae / Mensagem / Resistência
                     </p>
-                    <ul class="lista-faixas" id="faixas_bob"></ul>
                 </div>
 
                 <!-- Imagem em: public/assets/imgs/home/bob.jpg -->
                 <div class="imagem imagem-bob" style="background-image: url('./assets/imgs/home/bob.jpg');">
                     <span class="legenda-imagem">Legend — 1984</span>
                 </div>
-            </div>
-
-            <div class="rodape-secao">
-                <p class="sem-caixa-alta">Raízes profundas. Uma mensagem que permanece.</p>
-                <p>Referência musical / 03</p>
             </div>
         </div>
     </section>
@@ -191,8 +168,7 @@
     <section id="conexao" class="secao secao-conexao">
         <div class="container">
             <div class="topo-secao">
-                <p class="rotulo">04 / Minha conexão</p>
-                <p class="tags-direita">Por trás do projeto</p>
+                <p class="rotulo">04 / Minha conexão com a música</p>
             </div>
 
             <div class="grade grade-conexao">
@@ -202,7 +178,7 @@
                 </div>
 
                 <div class="relato">
-                    <p class="rotulo">Relato pessoal</p>
+                    <p class="rotulo">Minhas raízes</p>
                     <h3>A música negra chegou até mim pela minha mãe.</h3>
                     <p class="texto-cinza">
                         Mulher negra, filha de um homem negro, crescida em comunidade e
@@ -230,8 +206,8 @@
     <footer class="footer">
         <div class="container footer-conteudo">
             <div>
-                <p class="footer-titulo">Projeto pessoal de música</p>
-                <p class="footer-sub">Três universos musicais · Projeto Individual SPTech 2026.2</p>
+                <p class="footer-titulo">nome do projeto</p>
+                <p class="footer-sub">Projeto Individual SPTech 2026.2</p>
             </div>
             <button class="link-pequeno botao-topo" onclick="voltarAoTopo()">Voltar ao topo ↑</button>
         </div>
