@@ -60,9 +60,6 @@
 
             <!-- Lista preenchida pelo JavaScript (função exibirMusicas) -->
             <div id="lista_musicas"></div>
-
-            <!-- Resumo calculado a partir das curtidas -->
-            <p class="resumo-curtidas" id="resumo_curtidas"></p>
         </div>
     </main>
 
@@ -167,21 +164,4 @@
 
         exibirMusicas();
     }
-
-    // Soma a duração das músicas curtidas e mostra em minutos
-    function atualizarResumo() {
-        var totalSegundos = 0;
-
-        for (var i = 0; i < musicas.length; i++) {
-            if (curtidas.indexOf(musicas[i].idMusica) != -1) {
-                totalSegundos += musicas[i].duracao;
-            }
-        }
-
-        var totalMinutos = Math.round(totalSegundos / 60);
-
-        document.getElementById("resumo_curtidas").innerHTML =
-            "Você curtiu " + curtidas.length + " faixa(s) · " + totalMinutos + " minuto(s) ouvidos";
-    }
-
 </script>
