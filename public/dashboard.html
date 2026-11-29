@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Arquivo Musical | Dashboard</title>
+
+    <!-- validarSessao() e limparSessao() -->
+    <script src="./js/sessao.js"></script>
+
+    <!-- Chart.js: biblioteca de gráficos (mesma do exemplo do material de apoio) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="./css/home.css" />
+    <link rel="stylesheet" href="./css/area.css" />
+</head>
+
+<!-- Ao carregar: confere se está logado e busca os dados -->
+<body onload="carregarDashboard()">
+
+    <!-- ================= HEADER (área logada) ================= -->
+    <header class="header">
+        <div class="container header-conteudo">
+            <a href="index.html" class="marca">
+                <span class="marca-nome">Arquivo Musical</span>
+                <span class="marca-sub">Um projeto pessoal</span>
+            </a>
+
+            <nav class="navegacao">
+                <a href="index.html">Início</a>
+                <a href="biblioteca.html">Biblioteca</a>
+                <a href="dashboard.html" class="ativo">Dashboard</a>
+            </nav>
+
+            <div class="acoes-header">
+                <span id="b_usuario" class="nome-usuario"></span>
+                <span class="divisor"></span>
+                <button class="botao-sair" onclick="limparSessao()">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= DASHBOARD ================= -->
+    <main class="area">
+        <div class="container">
+            <p class="rotulo">Dashboard / A escuta em números</p>
+            <h1 class="titulo-area">Que <em><strong>MUSIC</strong></em>as estão ouvindo?</h1>
+            <p class="texto-cinza">Seus números no topo. Embaixo, o que todos os ouvintes estão curtindo.</p>
+
+            <!-- KPIs: dados INDIVIDUAIS do usuário logado -->
+            <h2 class="subtitulo-area">A sua escuta</h2>
+            <div class="grade-kpis">
+                <div class="card-kpi">
+                    <p class="nome-kpi">Minutos ouvidos</p>
+                    <p class="valor-kpi" id="kpi_minutos">0</p>
+                    <p class="detalhe-kpi">Soma da duração das suas curtidas</p>
+                </div>
+                <div class="card-kpi">
+                    <p class="nome-kpi">Faixas curtidas</p>
+                    <p class="valor-kpi" id="kpi_curtidas">0</p>
+                    <p class="detalhe-kpi">Músicas que você salvou</p>
+                </div>
+                <div class="card-kpi">
+                    <p class="nome-kpi">Artista favorito</p>
+                    <p class="valor-kpi valor-kpi-texto" id="kpi_favorito">—</p>
+                    <p class="detalhe-kpi">Mais minutos nas suas curtidas</p>
+                </div>
+            </div>
+
+            <!-- Gráficos: dados GERAIS de todos os usuários -->
+            <h2 class="subtitulo-area">O acervo</h2>
+            <div class="grade-graficos">
+                <div class="card-grafico">
+                    <p class="nome-grafico">Músicas mais curtidas</p>
+                    <canvas id="grafico_musicas"></canvas>
+                </div>
+                <div class="card-grafico">
+                    <p class="nome-grafico">Curtidas por artista</p>
+                    <canvas id="grafico_artistas"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer-conteudo">
+            <div>
+                <p class="footer-titulo">Projeto pessoal de música</p>
+                <p class="footer-sub">Três universos musicais · Projeto Individual SPTech 2026.2</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
+
+<script>
+
+    // ---------------------------------------------------------------
+    // DADOS TEMPORÁRIOS — mesmo formato que as rotas vão devolver.
+    // Depois serão substituídos pelos fetch das rotas da dashboard.
+    // ---------------------------------------------------------------
+
+    // Futura rota GET /dashboard/usuario/:idUsuario
+    // (curtidas do usuário logado agrupadas por artista — GROUP BY artista)
+    var dadosUsuario = [
+        { artista: "Playboi Carti", qtdCurtidas: 2, totalSegundos: 374 },
+        { artista: "Michael Jackson", qtdCurtidas: 1, totalSegundos: 365 }
+    ];
+
+    // Futura rota GET /dashboard/ranking
+    // (todas as músicas com o total de curtidas de todos os usuários, da mais curtida para a menos)
+    var ranking = [
+        { titulo: "Don't Stop 'Til You Get Enough", artista: "Michael Jackson", qtdCurtidas: 5 },
+        { titulo: "Sky", artista: "Playboi Carti", qtdCurtidas: 4 },
+        { titulo: "Magnolia", artista: "Playboi Carti", qtdCurtidas: 4 },
+        { titulo: "Is This Love", artista: "Bob Marley & The Wailers", qtdCurtidas: 3 },
+        { titulo: "Rock with You", artista: "Michael Jackson", qtdCurtidas: 2 },
+        { titulo: "Three Little Birds", artista: "Bob Marley & The Wailers", qtdCurtidas: 1 }
+    ];
+
+    // Cor do texto e das linhas dos gráficos (tema escuro)
+    Chart.defaults.color = "#9a9a9a";
+
+    function carregarDashboard() {
+        validarSessao();
+        obterDados();
+    }
+
+    function obterDados() {
+        // Por enquanto usa os vetores acima. Depois: dois fetch, um para cada rota.
+        exibirKpis(dadosUsuario);
+        plotarGraficoMusicas(ranking);
+        plotarGraficoArtistas(ranking);
+    }
+
+    // Cada artista tem a cor da sua seção na Home
+    function corDoArtista(artista) {
+        if (artista == "Playboi Carti") {
+            return "#e11d2e";   // vermelho (Opium)
+        } else if (artista == "Michael Jackson") {
+            return "#d9a46c";   // areia (Off the Wall)
+        } else {
+            return "#3f8f3a";   // verde (reggae)
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // KPIs — calculados no front a partir de dadosUsuario
+    // ---------------------------------------------------------------
+    function exibirKpis(dados) {
+        var totalSegundos = 0;
+        var totalCurtidas = 0;
+        var favorito = "—";
+        var maiorTempo = 0;
+
+        // Um único for calcula tudo: soma os tempos, soma as curtidas
+        // e guarda o artista com mais segundos
+        for (var i = 0; i < dados.length; i++) {
+            totalSegundos += dados[i].totalSegundos;
+            totalCurtidas += dados[i].qtdCurtidas;
+
+            if (dados[i].totalSegundos > maiorTempo) {
+                maiorTempo = dados[i].totalSegundos;
+                favorito = dados[i].artista;
+            }
+        }
+
+        var minutos = Math.round(totalSegundos / 60);
+
+        document.getElementById("kpi_minutos").innerHTML = minutos;
+        document.getElementById("kpi_curtidas").innerHTML = totalCurtidas;
+        document.getElementById("kpi_favorito").innerHTML = favorito;
+    }
+
+    // ---------------------------------------------------------------
+    // Gráfico de barras — curtidas por música (todos os usuários)
+    // ---------------------------------------------------------------
+    function plotarGraficoMusicas(dados) {
+        var titulos = [];
+        var curtidas = [];
+        var cores = [];
+
+        // Separa os dados em vetores, como no exemplo do material
+        for (var i = 0; i < dados.length; i++) {
+            titulos.push(dados[i].titulo);
+            curtidas.push(dados[i].qtdCurtidas);
+            cores.push(corDoArtista(dados[i].artista));
+        }
+
+        var ctx = document.getElementById("grafico_musicas").getContext("2d");
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: titulos,
+                datasets: [{
+                    label: "Curtidas",
+                    data: curtidas,
+                    backgroundColor: cores
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } } // uma cor por artista, a legenda não ajuda aqui
+            }
+        });
+    }
+
+    // ---------------------------------------------------------------
+    // Gráfico de rosca — curtidas somadas por artista (todos os usuários)
+    // Usa o mesmo vetor "ranking": soma as curtidas de cada artista no front
+    // ---------------------------------------------------------------
+    function plotarGraficoArtistas(dados) {
+        var artistas = [];
+        var totais = [];
+        var cores = [];
+
+        for (var i = 0; i < dados.length; i++) {
+            var posicao = artistas.indexOf(dados[i].artista);
+
+            if (posicao == -1) {
+                // Primeira vez que o artista aparece: cria a posição dele nos vetores
+                artistas.push(dados[i].artista);
+                totais.push(dados[i].qtdCurtidas);
+                cores.push(corDoArtista(dados[i].artista));
+            } else {
+                // Artista já está no vetor: soma as curtidas na posição dele
+                totais[posicao] += dados[i].qtdCurtidas;
+            }
+        }
+
+        var ctx = document.getElementById("grafico_artistas").getContext("2d");
+        new Chart(ctx, {
+            type: "doughnut",
+            data: {
+                labels: artistas,
+                datasets: [{
+                    data: totais,
+                    backgroundColor: cores,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                plugins: { legend: { position: "bottom" } }
+            }
+        });
+    }
+
+</script>
