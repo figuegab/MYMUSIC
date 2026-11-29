@@ -130,7 +130,13 @@
             console.log("ESTOU NO THEN DO entrar()!")
 
             if (resposta.ok) {
+
                 console.log(resposta);
+
+                cardErro.style.display = "block";
+
+                mensagem_erro.innerHTML =
+                "Login realizado com sucesso! Redirecionando para biblioteca";
 
                 resposta.json().then(json => {
                     console.log(json);
