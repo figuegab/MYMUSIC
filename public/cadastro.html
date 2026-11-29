@@ -6,80 +6,108 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>AquaTech | Cadastro</title>
+  <title>Arquivo Musical | Cadastro</title>
 
   <script src="./js/sessao.js"></script>
 
-  <link rel="stylesheet" href="./css/estilo.css" />
+  <!-- home.css: cores, fontes, header e footer (mesma identidade da Home) -->
+  <link rel="stylesheet" href="./css/home.css" />
+  <!-- acesso.css: estilos do formulário (mesmo arquivo do login) -->
+  <link rel="stylesheet" href="./css/acesso.css" />
   <link rel="icon" href="./assets/icon/favicon2.ico" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" />
 </head>
 
 <body>
-  <!--header inicio-->
-  <div class="header">
-    <div class="container">
-      <h1 class="titulo">Projeto individual</h1>
-      <ul class="navbar">
-        <li>
-          <a href="index.html">Inicial</a>
-        </li>
-        <li>|</li>
-        <li>
-          <a href="login.html">Login</a>
-        </li>
-        <li class="agora">
-          <a href="#">Cadastro</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-  <!--header fim-->
 
-  <div class="login">
-    <div class="alerta_erro">
-      <div class="card_erro" id="cardErro">
-        <span id="mensagem_erro"></span>
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="container header-conteudo">
+      <a href="index.html" class="marca">
+        <span class="marca-nome">Arquivo Musical</span>
+        <span class="marca-sub">Um projeto pessoal</span>
+      </a>
+
+      <nav class="navegacao">
+        <a href="index.html">Início</a>
+        <a href="index.html#playboi">Artistas</a>
+        <a href="index.html#conexao">Conexão</a>
+      </nav>
+
+      <div class="acoes-header">
+        <a href="login.html" class="link-entrar">Entrar</a>
       </div>
     </div>
-    <div class="container">
-      <div class="card card-cadastro">
-        <h2>Bem-vindo!</h2>
-        <div class="formulario">
-          <div class="campo">
-            <span>Nome:</span>
-            <input id="nome_input" type="text" placeholder="Seu nome" />
-          </div>
-          <div class="campo">
-            <span>E-mail:</span>
-            <input id="email_input" type="text" placeholder="meuemail@provedor.com" />
-          </div>
-          <div class="campo">
-            <span>Senha:</span>
-            <input id="senha_input" type="password" placeholder="******" />
-          </div>
-          <div class="campo">
-            <span>Confirmação da Senha:</span>
-            <input id="confirmacao_senha_input" type="password" placeholder="******" />
-          </div>
-          <button class="botao" onclick="cadastrar()">Cadastrar</button>
+  </header>
+
+  <!-- ================= CADASTRO ================= -->
+  <main class="acesso">
+    <div class="container grade-acesso">
+
+      <!-- Lado esquerdo: chamada -->
+      <div class="acesso-chamada">
+        <p class="rotulo">Acesso / Cadastro</p>
+        <h1 class="titulo-anton titulo-acesso">Crie sua<br>conta.</h1>
+        <p class="texto-cinza">
+          Com uma conta você monta a sua biblioteca, curte faixas e comenta
+          as músicas dos artistas deste arquivo.
+        </p>
+      </div>
+
+      <!-- Lado direito: formulário -->
+      <div class="card-acesso">
+        <!-- Mensagens de validação e de sucesso (aparecem pelo JS) -->
+        <div class="card_erro" id="cardErro">
+          <span id="mensagem_erro"></span>
         </div>
+
+        <h2>Cadastro</h2>
+
+        <div class="formulario-acesso">
+          <label class="campo-acesso">
+            <span>Nome</span>
+            <input id="nome_input" type="text" placeholder="Seu nome" />
+          </label>
+          <label class="campo-acesso">
+            <span>E-mail</span>
+            <input id="email_input" type="text" placeholder="seuemail@exemplo.com" />
+          </label>
+          <label class="campo-acesso">
+            <span>Senha</span>
+            <input id="senha_input" type="password" placeholder="Mínimo 8 caracteres e 1 especial" />
+          </label>
+          <label class="campo-acesso">
+            <span>Confirmação da senha</span>
+            <input id="confirmacao_senha_input" type="password" placeholder="Repita a senha" />
+          </label>
+          <button class="botao-destaque botao-largo" onclick="cadastrar()">Cadastrar ↗</button>
+        </div>
+
+        <!-- Loading: aparece com aguardar() e some com finalizarAguardar() (sessao.js) -->
         <div id="div_aguardar" class="loading-div">
           <img src="./assets/circle-loading.gif" id="loading-gif" />
         </div>
 
         <div id="div_erros_login"></div>
-      </div>
-    </div>
-  </div>
 
-  <!--footer inicio-->
-  <div class="footer">
-    <div class="container">
-      <h4>Feito com amor por aluno &hearts; SPTech &copy; 2023-2026</h4>
+        <p class="troca-acesso">
+          Já tem conta? <a href="login.html">Entrar</a>
+        </p>
+      </div>
+
     </div>
-  </div>
-  <!--footer fim-->
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-conteudo">
+      <div>
+        <p class="footer-titulo">Projeto pessoal de música</p>
+        <p class="footer-sub">Três universos musicais · Projeto Individual SPTech 2026.2</p>
+      </div>
+      <a href="index.html" class="link-pequeno">← Voltar para o início</a>
+    </div>
+  </footer>
+
 </body>
 
 </html>
@@ -95,6 +123,15 @@
     var emailVar = email_input.value;
     var senhaVar = senha_input.value;
     var confirmacaoSenhaVar = confirmacao_senha_input.value;
+    let caracteresEspeciais = "!@#$%^&*()-_=+[]{};:,.?/\\|~`'\"<>";
+    let possuiCaractereEspecial = false;
+
+    for (let i = 0; i < senhaVar.length; i++) {
+      if (caracteresEspeciais.includes(senhaVar[i])) {
+        possuiCaractereEspecial = true;
+        break;
+      }
+    }
 
     // Verificando se há algum campo em branco
     if (
@@ -105,9 +142,29 @@
     ) {
       cardErro.style.display = "block";
       mensagem_erro.innerHTML =
-        "(Mensagem de erro para todos os campos em branco)";
+        "Preencha todos os campos";
 
       finalizarAguardar();
+      return false;
+    } else if (!(emailVar.includes('@'))) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML =
+      "O email deve conter @";
+      return false;
+    } else if (!(emailVar.includes('.com'))) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML =
+      "O email deve conter .com";
+      return false;
+    } else if (senhaVar.length < 8) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML =
+      "A senha deve conter pelo menos 8 caracteres";
+      return false;
+    } else if (!possuiCaractereEspecial) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML =
+      "A senha deve conter pelo menos um caractere especial";
       return false;
     } else {
       setInterval(sumirMensagem, 5000);

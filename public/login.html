@@ -6,83 +6,106 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AquaTech | Login</title>
+    <title>Arquivo Musical | Login</title>
 
     <script src="./js/sessao.js"></script>
 
-    <link rel="stylesheet" href="./css/estilo.css">
+    <!-- home.css: cores, fontes, header e footer (mesma identidade da Home) -->
+    <link rel="stylesheet" href="./css/home.css">
+    <!-- acesso.css: estilos do formulário (login e, depois, cadastro) -->
+    <link rel="stylesheet" href="./css/acesso.css">
     <link rel="icon" href="./assets/icon/favicon2.ico">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
 </head>
 
 <body>
 
-    <!--Header-->
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <div class="container header-conteudo">
+            <a href="index.html" class="marca">
+                <span class="marca-nome">Arquivo Musical</span>
+                <span class="marca-sub">Um projeto pessoal</span>
+            </a>
 
-    <div class="header">
-        <div class="container">
-            <h1 class="titulo">AquaTech</h1>
-            <ul class="navbar">
-                <li>
-                    <a href="index.html">Inicial</a>
-                </li>
-                <li>|</li>
-                <li class="agora">
-                    <a href="#">Login</a>
-                </li>
-                <li>
-                    <a href="cadastro.html">Cadastro</a>
-                </li>
-            </ul>
-        </div>
-    </div>
+            <nav class="navegacao">
+                <a href="index.html">Início</a>
+                <a href="index.html#playboi">Artistas</a>
+                <a href="index.html#conexao">Conexão</a>
+            </nav>
 
-
-    <div class="login">
-        <div class="alerta_erro">
-            <div class="card_erro" id="cardErro">
-                <span id="mensagem_erro"></span>
+            <div class="acoes-header">
+                <a href="cadastro.html" class="link-entrar">Criar conta</a>
             </div>
         </div>
-        <div class="container">
-            <div class="card card-login">
-                <h2>Olá de volta!</h2>
-                <div class="formulario">
-                    <div class="campo">
-                        <span>E-mail:</span>
-                        <input id="email_input" type="text" placeholder="Login">
-                    </div>
-                    <div class="campo">
-                        <span>Senha:</span>
-                        <input id="senha_input" type="password" placeholder="******">
-                    </div>
-                    <button class="botao" onclick="entrar()">Entrar</button>
+    </header>
+
+    <!-- ================= LOGIN ================= -->
+    <main class="acesso">
+        <div class="container grade-acesso">
+
+            <!-- Lado esquerdo: chamada visual -->
+            <div class="acesso-chamada">
+                <p class="rotulo">Acesso / Entrar</p>
+                <h1 class="titulo-anton titulo-acesso">Bem-vindo<br>de volta.</h1>
+                <p class="texto-cinza">
+                    Entre para curtir faixas, comentar músicas e continuar a conversa
+                    sobre os artistas que fazem parte deste arquivo.
+                </p>
+            </div>
+
+            <!-- Lado direito: formulário -->
+            <div class="card-acesso">
+                <!-- Mensagem de erro de validação (aparece pelo JS) -->
+                <div class="card_erro" id="cardErro">
+                    <span id="mensagem_erro"></span>
                 </div>
 
+                <h2>Entrar</h2>
+
+                <div class="formulario-acesso">
+                    <label class="campo-acesso">
+                        <span>E-mail</span>
+                        <input id="email_input" type="text" placeholder="seuemail@exemplo.com">
+                    </label>
+                    <label class="campo-acesso">
+                        <span>Senha</span>
+                        <input id="senha_input" type="password" placeholder="••••••">
+                    </label>
+                    <button class="botao-destaque botao-largo" onclick="entrar()">Entrar ↗</button>
+                </div>
+
+                <!-- Loading: aparece com aguardar() e some com finalizarAguardar() (sessao.js) -->
                 <div id="div_aguardar" class="loading-div">
                     <img src="./assets/circle-loading.gif" id="loading-gif">
                 </div>
 
+                <!-- Erro vindo da API (ex.: "Email e/ou senha inválido(s)") -->
                 <div id="div_erros_login"></div>
-            </div>
-        </div>
-    </div>
 
-    <!--footer inicio-->
-    <div class="footer">
-        <div class="container">
-            <h4>Feito com amor por aluno &hearts; SPTech &copy; 2023-2026</h4>
+                <p class="troca-acesso">
+                    Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a>
+                </p>
+            </div>
+
         </div>
-    </div>
-    <!--footer fim-->
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer-conteudo">
+            <div>
+                <p class="footer-titulo">Projeto pessoal de música</p>
+                <p class="footer-sub">Três universos musicais · Projeto Individual SPTech 2026.2</p>
+            </div>
+            <a href="index.html" class="link-pequeno">← Voltar para o início</a>
+        </div>
+    </footer>
 
 </body>
 
 </html>
 
 <script>
-
-
     function entrar() {
         aguardar();
 
@@ -91,7 +114,7 @@
 
         if (emailVar == "" || senhaVar == "") {
             cardErro.style.display = "block"
-            mensagem_erro.innerHTML = "(Mensagem de erro para todos os campos em branco)";
+            mensagem_erro.innerHTML = "Preencha o e-mail e a senha para entrar.";
             finalizarAguardar();
             return false;
         }
