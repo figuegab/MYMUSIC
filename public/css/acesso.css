@@ -122,7 +122,7 @@
   color: var(--vermelho-claro);
 }
 
-/* ================= MENSAGENS E LOADING ================= */
+/* ================= MENSAGENS ================= */
 
 /* Erro de validação (campos vazios): escondido até o JS mostrar */
 .card_erro {
@@ -135,7 +135,7 @@
   font-size: 14px;
 }
 
-/* Erro vindo da API: escondido até finalizarAguardar(texto) mostrar */
+/* Erro vindo da API */
 #div_erros_login {
   display: none;
   margin-top: 24px;
@@ -143,17 +143,6 @@
   border-left: 3px solid var(--vermelho);
   background-color: rgba(225, 29, 46, 0.12);
   font-size: 14px;
-}
-
-/* Loading: escondido até aguardar() mostrar */
-.loading-div {
-  display: none;
-  justify-content: center;
-  margin-top: 24px;
-}
-
-.loading-div img {
-  width: 48px;
 }
 
 /* ================= RESPONSIVO ================= */

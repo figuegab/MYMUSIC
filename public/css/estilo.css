@@ -221,15 +221,6 @@ body {
   margin-top: 20px;
 }
 
-.loading-div {
-  width: 50px;
-  display: none;
-}
-
-.loading-div img {
-  height: 50px;
-  width: 50px;
-}
 
 #div_erros_login {
   display: none
@@ -291,16 +282,6 @@ input {
   margin-top: 5px;
 }
 
-.loading-div {
-  width: 50px;
-  margin: auto;
-  display: none;
-}
-
-.loading-div img {
-  height: 50px;
-  width: 50px;
-}
 
 /* SIMULADOR */
 

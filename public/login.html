@@ -74,11 +74,6 @@
                     <button class="botao-destaque botao-largo" onclick="entrar()">Entrar ↗</button>
                 </div>
 
-                <!-- Loading: aparece com aguardar() e some com finalizarAguardar() (sessao.js) -->
-                <div id="div_aguardar" class="loading-div">
-                    <img src="./assets/circle-loading.gif" id="loading-gif">
-                </div>
-
                 <!-- Erro vindo da API (ex.: "Email e/ou senha inválido(s)") -->
                 <div id="div_erros_login"></div>
 
@@ -107,15 +102,12 @@
 
 <script>
     function entrar() {
-        aguardar();
-
         var emailVar = email_input.value;
         var senhaVar = senha_input.value;
 
         if (emailVar == "" || senhaVar == "") {
             cardErro.style.display = "block"
             mensagem_erro.innerHTML = "Preencha o e-mail e a senha para entrar.";
-            finalizarAguardar();
             return false;
         }
         else {
@@ -149,7 +141,7 @@
 
                     setTimeout(function () {
                         window.location = "./dashboard/cards.html";
-                    }, 1000); // apenas para exibir o loading
+                    }, 1000);
 
                 });
 
@@ -159,7 +151,9 @@
 
                 resposta.text().then(texto => {
                     console.error(texto);
-                    finalizarAguardar(texto);
+                    var divErrosLogin = document.getElementById("div_erros_login");
+                    divErrosLogin.style.display = "flex";
+                    divErrosLogin.innerHTML = texto;
                 });
             }
 
