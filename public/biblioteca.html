@@ -79,16 +79,9 @@
 
 <script>
 
-    // Vetor TEMPORÁRIO com as mesmas colunas da tabela "musica" do banco.
-    // Quando a rota existir, ele será substituído por fetch("/musicas/listar").
-    var musicas = [
-        { idMusica: 1, titulo: "Magnolia", artista: "Playboi Carti", album: "Playboi Carti", duracao: 181, capa: "assets/imgs/home/carti.jpg" },
-        { idMusica: 2, titulo: "Sky", artista: "Playboi Carti", album: "Whole Lotta Red", duracao: 193, capa: "assets/imgs/home/carti.jpg" },
-        { idMusica: 3, titulo: "Don't Stop 'Til You Get Enough", artista: "Michael Jackson", album: "Off the Wall", duracao: 365, capa: "assets/imgs/home/michael.jpg" },
-        { idMusica: 4, titulo: "Rock with You", artista: "Michael Jackson", album: "Off the Wall", duracao: 220, capa: "assets/imgs/home/michael.jpg" },
-        { idMusica: 5, titulo: "Three Little Birds", artista: "Bob Marley & The Wailers", album: "Legend", duracao: 180, capa: "assets/imgs/home/bob.jpg" },
-        { idMusica: 6, titulo: "Is This Love", artista: "Bob Marley & The Wailers", album: "Legend", duracao: 232, capa: "assets/imgs/home/bob.jpg" }
-    ];
+    // Vetor com as músicas do acervo. Começa vazio e é preenchido
+    // com o que a rota GET /musicas/listar devolver do banco.
+    var musicas = [];
 
     // Vetor com os ids das músicas que o usuário curtiu.
     // Por enquanto começa vazio; depois virá do banco (tabela curtida).
@@ -96,7 +89,25 @@
 
     function carregarBiblioteca() {
         validarSessao();
-        exibirMusicas();
+        listarMusicas();
+    }
+
+    // Busca as músicas na API: front -> route -> controller -> model -> banco
+    function listarMusicas() {
+        fetch("/musicas/listar", {
+            method: "GET"
+        }).then(function (resposta) {
+            if (resposta.ok) {
+                resposta.json().then(function (json) {
+                    musicas = json;   // o JSON já vem como vetor de objetos, igual ao antigo vetor fixo
+                    exibirMusicas();
+                });
+            } else {
+                console.log("Houve um erro ao listar as músicas!");
+            }
+        }).catch(function (erro) {
+            console.log(erro);
+        });
     }
 
     // Converte segundos em "m:ss". Ex.: 193 -> 3 minutos e 13 segundos -> "3:13"
@@ -148,7 +159,6 @@
         }
 
         document.getElementById("qtd_faixas").innerHTML = musicas.length;
-        atualizarResumo();
     }
 
     // Curte ou descurte: se o id já está no vetor, tira; se não está, coloca.
