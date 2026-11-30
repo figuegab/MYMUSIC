@@ -18,6 +18,7 @@ var app = express();
 var indexRouter = require("./src/routes/index");
 var usuarioRouter = require("./src/routes/usuarios");
 var musicasRouter = require("./src/routes/musicas");
+var curtidasRouter = require("./src/routes/curtidas");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -28,6 +29,7 @@ app.use(cors());
 app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
 app.use("/musicas", musicasRouter);
+app.use("/curtidas", curtidasRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`

@@ -16,6 +16,7 @@
 </head>
 
 <!-- Ao carregar: confere se está logado e monta a lista de músicas -->
+
 <body onload="carregarBiblioteca()">
 
     <!-- ================= HEADER (área logada) ================= -->
@@ -83,10 +84,6 @@
     // com o que a rota GET /musicas/listar devolver do banco.
     var musicas = [];
 
-    // Vetor com os ids das músicas que o usuário curtiu.
-    // Por enquanto começa vazio; depois virá do banco (tabela curtida).
-    var curtidas = [];
-
     function carregarBiblioteca() {
         validarSessao();
         listarMusicas();
@@ -94,7 +91,7 @@
 
     // Busca as músicas na API: front -> route -> controller -> model -> banco
     function listarMusicas() {
-        fetch("/musicas/listar", {
+        fetch("/musicas/listar/" + sessionStorage.ID_USUARIO, {
             method: "GET"
         }).then(function (resposta) {
             if (resposta.ok) {
@@ -130,8 +127,8 @@
         for (var i = 0; i < musicas.length; i++) {
             var musica = musicas[i];
 
-            // Se o id da música está no vetor de curtidas, o coração aparece cheio
-            var curtida = curtidas.indexOf(musica.idMusica) != -1;
+            // verifica se o curtiu do json é diferente de vazio e salva
+            var curtida = musica.curtiu != null;
 
             var classeCoracao;
             var coracao;
@@ -164,14 +161,30 @@
     // Curte ou descurte: se o id já está no vetor, tira; se não está, coloca.
     // Por enquanto só muda a tela. Depois, cada caso fará um fetch para a API.
     function alternarCurtida(idMusica) {
-        var posicao = curtidas.indexOf(idMusica);
+        var idUsuario = sessionStorage.ID_USUARIO;
 
-        if (posicao == -1) {
-            curtidas.push(idMusica);       // futuro: fetch("/curtidas/curtir")
-        } else {
-            curtidas.splice(posicao, 1);   // futuro: fetch("/curtidas/descurtir")
-        }
+        fetch("/curtidas/curtir", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                // crie um atributo que recebe o valor recuperado aqui
+                // Agora vá para o arquivo routes/usuario.js
+                musicaServer: idMusica,
+                usuarioServer: idUsuario
+            }),
+        })
+            .then(function (resposta) {
+                if (resposta.ok) {
+                    listarMusicas(); // busca de novo: a tela mostra o que está no banco
+                } else {
+                    console.log("Houve um erro ao curtir!");
+                }
+            })
+            .catch(function (resposta) {
+                console.log(`Houve um erro ao obter as músicas: ${resposta}`);
+            });
 
-        exibirMusicas();
     }
 </script>
