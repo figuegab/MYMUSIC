@@ -99,6 +99,18 @@
   color: #555;
 }
 
+/* Duas colunas iguais (minutos e segundos da página de adicionar música) */
+.campos-lado-a-lado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* min-width: 0 deixa o campo encolher para caber na coluna */
+.campos-lado-a-lado input {
+  min-width: 0;
+}
+
 .botao-largo {
   width: 100%;
   margin-top: 8px;

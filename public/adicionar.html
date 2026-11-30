@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>My Music | Adicionar música</title>
+
+    <link rel="icon" type="image/png" href="./assets/icon/icone.png" />
+
+    <!-- validarSessao() e limparSessao() -->
+    <script src="./js/sessao.js"></script>
+    <!-- voltarAoTopo(), usada no botão do footer -->
+    <script src="./js/home.js"></script>
+
+    <!-- home.css: cores, fontes, header e footer -->
+    <link rel="stylesheet" href="./css/home.css" />
+    <!-- acesso.css: mesmo estilo do formulário de cadastro -->
+    <link rel="stylesheet" href="./css/acesso.css" />
+    <!-- area.css: nome do usuário e botão Sair da área logada -->
+    <link rel="stylesheet" href="./css/area.css" />
+</head>
+
+<!-- Ao carregar: só quem está logado pode usar a página -->
+
+<body onload="validarSessao()">
+
+    <!-- ================= HEADER (área logada) ================= -->
+    <header class="header">
+        <div class="container header-conteudo">
+            <a href="index.html" class="marca">
+                <img class="logo" src="./assets/icon/logo-branca.png" alt="My Music" />
+            </a>
+
+            <nav class="navegacao">
+                <a href="index.html">Início</a>
+                <a href="biblioteca.html">Biblioteca</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="adicionar.html" class="ativo">Adicionar</a>
+            </nav>
+
+            <div class="acoes-header">
+                <!-- validarSessao() escreve o nome do usuário aqui -->
+                <span id="b_usuario" class="nome-usuario"></span>
+                <span class="divisor"></span>
+                <button class="botao-sair" onclick="limparSessao()">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= ADICIONAR MÚSICA ================= -->
+    <main class="acesso">
+        <div class="container grade-acesso">
+
+            <!-- Lado esquerdo: chamada -->
+            <div class="acesso-chamada">
+                <p class="rotulo">Biblioteca / Adicionar</p>
+                <h1 class="titulo-anton titulo-acesso">Nova<br>música.</h1>
+                <p class="texto-cinza">
+                    Conte qual faixa está faltando. Depois de adicionada, ela aparece
+                    na biblioteca para todos curtirem.
+                </p>
+                <a href="biblioteca.html" class="link-pequeno">← Voltar para a biblioteca</a>
+            </div>
+
+            <!-- Lado direito: formulário -->
+            <div class="card-acesso">
+                <!-- Mensagens de validação e de sucesso (aparecem pelo JS) -->
+                <div class="card_erro" id="cardErro">
+                    <span id="mensagem_erro"></span>
+                </div>
+
+                <h2>Adicionar música</h2>
+
+                <div class="formulario-acesso">
+                    <label class="campo-acesso">
+                        <span>Título</span>
+                        <input id="titulo_input" type="text" placeholder="Nome da música" />
+                    </label>
+                    <label class="campo-acesso">
+                        <span>Artista</span>
+                        <input id="artista_input" type="text" placeholder="Nome do artista" />
+                    </label>
+                    <label class="campo-acesso">
+                        <span>Álbum</span>
+                        <input id="album_input" type="text" placeholder="Nome do álbum" />
+                    </label>
+
+                    <!-- Duração: dois campos lado a lado -->
+                    <div class="campos-lado-a-lado">
+                        <label class="campo-acesso">
+                            <span>Minutos</span>
+                            <input id="minutos_input" type="number" min="0" placeholder="3" />
+                        </label>
+                        <label class="campo-acesso">
+                            <span>Segundos</span>
+                            <input id="segundos_input" type="number" min="0" max="59" placeholder="45" />
+                        </label>
+                    </div>
+
+                    <label class="campo-acesso">
+                        <span>Link da capa</span>
+                        <input id="capa_input" type="text" maxlength="255"
+                            placeholder="https://endereco-da-imagem.jpg" />
+                    </label>
+                    <button class="botao-destaque botao-largo" onclick="cadastrarMusica()">Adicionar ↗</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer-conteudo">
+            <div>
+                <img class="logo-rodape" src="./assets/icon/logo-branca.png" alt="My Music" />
+                <p class="footer-sub">Projeto Individual SPTech 2026.2</p>
+            </div>
+            <button class="link-pequeno botao-topo" onclick="voltarAoTopo()">Voltar ao topo ↑</button>
+        </div>
+    </footer>
+
+</body>
+
+</html>
+
+<script>
+    function cadastrarMusica() {
+        let titulo = titulo_input.value;
+        let artista = artista_input.value;
+        let album = album_input.value;
+        let minutos = minutos_input.value;
+        let segundos = segundos_input.value;
+        let capa = capa_input.value;
+        let duracao;
+
+        if (
+            titulo == "" ||
+            artista == "" ||
+            album == "" ||
+            minutos == "" ||
+            segundos == "" ||
+            capa == ""
+        ) {
+            cardErro.style.display = "block";
+            mensagem_erro.innerHTML =
+                "Preencha todos os campos";
+            return false;
+        } else if (
+            titulo.includes("'") ||
+            artista.includes("'") ||
+            album.includes("'") ||
+            capa.includes("'")
+        ) {
+            cardErro.style.display = "block";
+            mensagem_erro.innerHTML =
+                "Os campos não podem possuir apóstrofe (')";
+            return false;
+        } else if (minutos < 0) {
+            cardErro.style.display = "block";
+            mensagem_erro.innerHTML =
+                "Minutos não pode ser menor que 0";
+            return false;
+        } else if (segundos < 0 || segundos > 59) {
+            cardErro.style.display = "block";
+            mensagem_erro.innerHTML =
+                "Segundos não pode ser menor que 0 ou maior que 59";
+            return false;
+        } else if (minutos == 0 && segundos == 0) {
+            cardErro.style.display = "block";
+            mensagem_erro.innerHTML =
+                "A música precisa ter uma duração";
+            return false;
+        } else {
+            setInterval(sumirMensagem, 5000);
+            duracao = Number((minutos * 60) + Number(segundos));
+        }
+        
+        fetch("/musica/cadastrar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                tituloServer: titulo,
+                artistaServer: artista,
+                albumServer: album,
+                duracaoServer: duracao,
+                capaServer: capa
+            }),
+        })
+            .then(function (resposta) {
+                console.log("resposta: ", resposta);
+
+                if (resposta.ok) {
+                    cardErro.style.display = "block";
+                    cardErro.className = "card_erro card_sucesso"; // deixa a caixa verde
+
+                    mensagem_erro.innerHTML =
+                        "Música adicionada com sucesso! Verifique a última posição na biblioteca.";
+
+                    setTimeout(() => {
+                        window.location = "adicionar.html";
+                    }, "2000");
+
+                } else {
+                    throw "Houve um erro ao tentar cadastrar a música";
+                }
+            })
+            .catch(function (resposta) {
+                console.log(`#ERRO: ${resposta}`);
+            });
+
+        return false;
+    }
+
+    function sumirMensagem() {
+        cardErro.style.display = "none";
+    }
+</script>

@@ -26,6 +26,8 @@ foreign key (fkUsuario) references usuario(id),
 foreign key (fkMusica) references musica(idMusica)
 );
 
+insert into usuario (nome, email, senha) values ('Gabriel', 'email@email.com', MD5('senha@123'));
+
 -- Playboi Carti
 insert into musica (titulo, artista, album, duracao, capa) values
 ('Magnolia', 'Playboi Carti', 'Playboi Carti', 3*60 + 1, 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e31a279d267f3b3d8912e6f1'),

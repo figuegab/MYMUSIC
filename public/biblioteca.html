@@ -34,6 +34,7 @@
                 <a href="index.html">Início</a>
                 <a href="biblioteca.html" class="ativo">Biblioteca</a>
                 <a href="dashboard.html">Dashboard</a>
+                <a href="adicionar.html">Adicionar</a>
             </nav>
 
             <div class="acoes-header">
@@ -85,7 +86,7 @@
 <script>
 
     // Vetor com as músicas do acervo. Começa vazio e é preenchido
-    // com o que a rota GET /musicas/listar devolver do banco.
+    // com o que a rota GET /musica/listar devolver do banco.
     var musicas = [];
 
     function carregarBiblioteca() {
@@ -95,7 +96,7 @@
 
     // Busca as músicas na API: front -> route -> controller -> model -> banco
     function listarMusicas() {
-        fetch("/musicas/listar/" + sessionStorage.ID_USUARIO, {
+        fetch("/musica/listar/" + sessionStorage.ID_USUARIO, {
             method: "GET"
         }).then(function (resposta) {
             if (resposta.ok) {
