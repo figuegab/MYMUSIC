@@ -23,6 +23,10 @@ left join curtida as c
     on c.fkMusica = m.idMusica and c.fkUsuario = '1'
 order by m.idMusica;
 
+-- cadastrar: a duração é gravada em segundos (3:45 = 225)
+-- insert into musica (titulo, artista, album, duracao, capa)
+-- values ('Teste', 'Artista Teste', 'Album Teste', '225', 'https://exemplo.com/capa.jpg');
+
 -- =============== curtidasModel.js ===============
 
 -- verificarSeCurtiu: devolve 0 (não curtiu) ou 1 (curtiu)
@@ -66,7 +70,8 @@ from musica as m
 left join curtida as c
     on m.idMusica = c.fkMusica
 group by m.idMusica, m.titulo, m.artista
-order by qtdCurtidas desc;
+order by qtdCurtidas desc, m.titulo
+limit 12;
 
 -- buscarGraficoArtistaMaisCurtidos (todos os usuários)
 select count(c.fkUsuario) as qtdCurtidas, m.artista as artista
@@ -74,4 +79,5 @@ from musica as m
 left join curtida as c
     on m.idMusica = c.fkMusica
 group by m.artista
-order by artista;
+order by qtdCurtidas desc, artista
+limit 6;
