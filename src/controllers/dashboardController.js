@@ -54,8 +54,34 @@ function buscarArtistaFavorito(req, res) {
     }
 }
 
+function buscarGraficoMusicasMaisCurtidas(req, res) {
+    dashboardModel.buscarGraficoMusicasMaisCurtidas()
+        .then(function (resultado) {
+            res.status(200).json(resultado);
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            console.log("\nHouve um erro ao buscar músicas mais curtidas! Erro: ", erro.sqlMessage);
+            res.status(500).json(erro.sqlMessage);
+        });
+}
+
+function buscarGraficoArtistaMaisCurtidos(req, res) {
+    dashboardModel.buscarGraficoArtistaMaisCurtidos()
+        .then(function (resultado) {
+            res.status(200).json(resultado);
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            console.log("\nHouve um erro ao buscar artistas mais curtidos! Erro: ", erro.sqlMessage);
+            res.status(500).json(erro.sqlMessage);
+        });
+}
+
 module.exports = {
     buscarTotalMinutos,
     buscarTotalCurtidas,
-    buscarArtistaFavorito
+    buscarArtistaFavorito,
+    buscarGraficoMusicasMaisCurtidas,
+    buscarGraficoArtistaMaisCurtidos
 };

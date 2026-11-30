@@ -39,8 +39,36 @@ function buscarArtistaFavorito(idUsuario) {
     return database.executar(instrucaoSql);
 }
 
+function buscarGraficoMusicasMaisCurtidas() {
+    var instrucaoSql = `
+    select count(c.fkUsuario) as qtdCurtidas, m.artista as artista, m.titulo as titulo
+    from musica as m
+    left join curtida as c
+        on m.idMusica = c.fkMusica
+    group by m.idMusica, m.titulo, m.artista
+    order by qtdCurtidas desc;
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function buscarGraficoArtistaMaisCurtidos() {
+    var instrucaoSql = `
+    select count(c.fkUsuario) as qtdCurtidas, m.artista as artista
+    from musica as m
+    left join curtida as c
+        on m.idMusica = c.fkMusica
+    group by m.artista
+    order by artista;
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     buscarTotalMinutos,
     buscarTotalCurtidas,
-    buscarArtistaFavorito
+    buscarArtistaFavorito,
+    buscarGraficoMusicasMaisCurtidas,
+    buscarGraficoArtistaMaisCurtidos
 };

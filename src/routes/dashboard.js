@@ -15,4 +15,12 @@ router.get("/favorito/:idUsuario", function (req, res) {
     dashboardController.buscarArtistaFavorito(req, res);
 });
 
+router.get("/graficoMusicas", function (req, res) {
+    dashboardController.buscarGraficoMusicasMaisCurtidas(req, res);
+});
+
+router.get("/graficoArtistas", function (req, res) {
+    dashboardController.buscarGraficoArtistaMaisCurtidos(req, res);
+});
+
 module.exports = router;
