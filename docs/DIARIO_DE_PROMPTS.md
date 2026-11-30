@@ -75,6 +75,7 @@
 | 30/11 | Padronizar a rota como `musica` | `app.js`, `musica.js`, `biblioteca.html`, `musicaController.js`, `README.md` |
 | 30/11 | Coluna e estilo do botão de play | `biblioteca.html`, `area.css` |
 | 30/11 | Enxugar e atualizar este diário e o roteiro | `DIARIO_DE_PROMPTS.md`, `ROTEIRO_APRESENTACAO.md` |
+| 30/11 | Atualizar os documentos restantes | `PROMPT_CANVA.md`, `README.md`, `models.sql`, `CLAUDE.md` |
 
 Parte desses arquivos foi modificada por mim depois.
 

@@ -29,7 +29,7 @@ O **My Music** é um espaço para compartilhar músicas e conhecer meus artistas
 | **Início** | Três artistas, cada um com sua identidade visual, e a minha história com a música. O botão "Artistas" sorteia um deles |
 | **Cadastro** | Validação em JavaScript dos campos, do e-mail e da senha (8 caracteres, 1 especial e confirmação) |
 | **Login** | Autenticação no banco e sessão do usuário com `sessionStorage` |
-| **Biblioteca** | Faixas vindas do banco, com capa, álbum, duração e o botão de curtir |
+| **Biblioteca** | Faixas vindas do banco, com capa, álbum, duração, o botão de curtir e o play, que abre a pesquisa da faixa no Spotify |
 | **Dashboard** | Minutos ouvidos, faixas curtidas, artista favorito e gráficos de todos os usuários |
 | **Adicionar música** | Formulário com título, artista, álbum, duração e link da capa, validado em JavaScript. A duração é convertida para segundos |
 

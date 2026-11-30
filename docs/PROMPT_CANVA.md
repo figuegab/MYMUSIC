@@ -71,11 +71,11 @@ Quatro cards: Identidade · Família · Resistência · Responsabilidade
 
 6. Rótulo: 05 / O PROJETO
 Título: UM ESPAÇO PARA OUVIR E SE CONECTAR
-Quatro itens numerados: Home com meus artistas · Cadastro e login · Biblioteca com curtidas · Dashboard com indicadores
+Cinco itens numerados: Home com meus artistas · Cadastro e login · Biblioteca com curtidas e play · Adicionar música · Dashboard com indicadores
 
 7. Rótulo: 06 / DEMONSTRAÇÃO
 Título gigante: DÁ O PLAY.
-Subtítulo: Home → Cadastro → Login → Biblioteca → Dashboard
+Subtítulo: Home → Cadastro → Login → Biblioteca → Adicionar música → Dashboard
 Espaço para uma captura de tela da Home.
 
 8. Rótulo: 07 / ARQUITETURA
@@ -93,7 +93,7 @@ Rodapé: insert · select · delete · join · left join · group by · sum · c
 10. Rótulo: 09 / LÓGICA E MATEMÁTICA
 Título: O CÓDIGO FAZ AS CONTAS
 Três cards:
-- Duração: 193 segundos → Math.floor(193 / 60) e 193 % 60 → 3:13
+- Duração: ao adicionar, 3 × 60 + 13 = 193 segundos; ao mostrar, Math.floor(193 / 60) e 193 % 60 → 3:13
 - Sorteio de artista: Math.floor(Math.random() * 3) → 1 chance em 3
 - Minutos ouvidos: soma das durações curtidas ÷ 60
 Rodapé: variáveis · funções · condicionais · for · vetores
@@ -108,8 +108,8 @@ Título: IA COMO APOIO, COM REGISTRO
 Subtítulo: Claude Code (Claude Opus 5.5 e Sonnet 5.5)
 Três colunas:
 - Explicou: dúvidas, modelagem, erros e planejamento
-- Sugeriu e eu apliquei: MD5, curtidas e a maior parte do back-end da dashboard
-- Escreveu trechos: Home, login, cadastro, páginas logadas, rota de músicas e script do banco
+- Sugeriu e orientou, e eu apliquei: MD5, curtidas, back-end da dashboard, back-end e JavaScript de adicionar música e o link do play
+- Escreveu trechos: páginas e estilos, listagem das músicas, model de adicionar música, script do banco e documentação
 Rodapé: Tudo registrado no Diário de Prompts
 
 13. Rótulo: 12 / DESAFIO E SUPERAÇÃO

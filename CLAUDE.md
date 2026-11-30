@@ -12,7 +12,7 @@ Apresentação final para a banca: entre **30/11 e 04/12/2026** (10 min). Cronog
 
 - **Respeitar a arquitetura do código legado** e usar só as tecnologias dos materiais de apoio. Nada fora do material sem aprovação prévia do professor. Antes de sugerir qualquer biblioteca, padrão ou técnica que não esteja no template ou em `DOCUMENTOS_DE_APOIO/`, **avise o usuário que está fora do material** e não aplique sem confirmação.
 - **Não gerar o projeto inteiro.** Gerar trechos dentro da arquitetura, um passo por vez, e **explicar cada trecho** — o aluno precisa saber explicar qualquer linha, fazer alteração ao vivo e desenhar o fluxo front → back → banco. Código que ele não sabe explicar "não conta como entregue".
-- **Diário de Prompts (obrigatório):** ao final de cada tarefa, entregue um resumo curto pronto para colar no diário: o que foi pedido, o que foi usado/alterado (arquivos), e o assistente usado (Claude Code — Claude Opus 5.5).
+- **Diário de Prompts (obrigatório):** ao final de cada tarefa, entregue um resumo curto pronto para colar no diário: o que foi pedido, o que foi usado/alterado (arquivos), e o assistente usado (Claude Code, com o nome do modelo em uso).
 - **Commits frequentes** mostrando a evolução — sugira um commit (com mensagem em português) ao fim de cada etapa funcional, mas só faça commit se o usuário pedir.
 - O projeto deve aplicar: modelo lógico com **relacionamentos** (não só a tabela `usuario`), comandos SQL, **variáveis, funções, condicionais, repetições (for) e vetores** em JS, **cálculos matemáticos**, e um **dashboard com indicadores**. O BD roda numa **VM Linux** em produção (`.env`).
 
@@ -24,9 +24,9 @@ Apresentação final para a banca: entre **30/11 e 04/12/2026** (10 min). Cronog
 
 ## Ambiente
 
-- `app.js` escolhe o env pela variável `ambiente_processo` no topo: `'desenvolvimento'` → `.env.dev` (banco local), `'producao'` → `.env` (VM).
+- O projeto usa só o `.env`, com `var ambiente_processo = 'producao';` no topo do `app.js`. O `.env.dev` foi removido; a opção `'desenvolvimento'` só funciona se ele for recriado.
 - `AMBIENTE_PROCESSO` precisa ser exatamente `desenvolvimento` ou `producao`, senão `database.executar` rejeita toda query.
-- `.env`/`.env.dev` contêm credenciais — não copie os valores para outros arquivos.
+- O `.env` contém credenciais — não copie os valores para outros arquivos.
 
 ## Arquitetura — modelo OBRIGATÓRIO para novas funcionalidades
 
@@ -53,12 +53,13 @@ Estilo: `var` e `function` (não arrow functions/const/async-await), `.then()/.c
 
 ## Front-end
 
-- `public/` servido estaticamente; páginas HTML com `<script>` inline no final. CSS: `home.css` (variáveis, fontes, header, footer — carregado em todas as páginas) + `acesso.css` (login/cadastro) ou `area.css` (biblioteca/dashboard). O `estilo.css` do template foi removido.
+- `public/` servido estaticamente; páginas HTML com `<script>` inline no final. CSS: `home.css` (variáveis, fontes, header, footer — carregado em todas as páginas) + `acesso.css` (login/cadastro) ou `area.css` (biblioteca/dashboard); `adicionar.html` usa os dois. O `estilo.css` do template foi removido.
 - Chamadas à API: `fetch("/recurso/acao", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ campoServer: campoVar }) }).then(function (resposta) { if (resposta.ok) { resposta.json().then(...) } else { resposta.text().then(...) } })`. **Os campos do body terminam em `Server`** e o controller lê exatamente esses nomes.
 - Validação de formulário é feita em JavaScript no HTML, antes do `fetch` (exigência do desafio).
 - Sessão em `sessionStorage` (`ID_USUARIO`, `NOME_USUARIO`, `EMAIL_USUARIO`), gravada no login. Use `sessionStorage.ID_USUARIO` para associar registros ao usuário logado.
 - `public/js/sessao.js`: `validarSessao()` (precisa de `#b_usuario`) e `limparSessao()`. Páginas logadas chamam `validarSessao()` no `onload`.
 - Login redireciona para `./biblioteca.html`. A Home não tem funções da biblioteca (curtir etc.); essas ficam só em `biblioteca.html`.
+- Músicas: rota `/musica` (`listar` e `cadastrar`). O cadastro é feito em `adicionar.html`; o play da biblioteca abre uma pesquisa no Spotify com título e artista (nada é gravado no banco).
 
 ## Padrões dos materiais de apoio (usar como modelo quando o recurso for pedido)
 
