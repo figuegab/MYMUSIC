@@ -46,7 +46,8 @@ function buscarGraficoMusicasMaisCurtidas() {
     left join curtida as c
         on m.idMusica = c.fkMusica
     group by m.idMusica, m.titulo, m.artista
-    order by qtdCurtidas desc;
+    order by qtdCurtidas desc, m.titulo
+    limit 12;
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -59,7 +60,8 @@ function buscarGraficoArtistaMaisCurtidos() {
     left join curtida as c
         on m.idMusica = c.fkMusica
     group by m.artista
-    order by artista;
+    order by qtdCurtidas desc, artista
+    limit 6;
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);

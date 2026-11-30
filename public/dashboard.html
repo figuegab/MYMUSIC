@@ -109,6 +109,13 @@
     // Cor do texto e das linhas dos gráficos (tema escuro)
     Chart.defaults.color = "#9a9a9a";
 
+    // 12 cores, uma para cada posição dos gráficos (o limit das músicas é 12).
+    // O gráfico de artistas usa só as 6 primeiras
+    var coresGraficos = [
+        "#e11d2e", "#d9a46c", "#3f8f3a", "#4a7fd6", "#8e44ad", "#e07b28",
+        "#2bb3b0", "#d65aa8", "#e2c93f", "#6fc3f0", "#a8d65c", "#b39ddb"
+    ];
+
     function carregarDashboard() {
         validarSessao();
         obterDados();
@@ -216,11 +223,11 @@
                 datasets: [{
                     label: "Curtidas",
                     data: curtidas,
-                    backgroundColor: ["#e11d2e", "#d9a46c", "#3f8f3a"]
+                    backgroundColor: coresGraficos // uma cor para cada barra
                 }]
             },
             options: {
-                plugins: { legend: { display: false } } // uma cor por artista, a legenda não ajuda aqui
+                plugins: { legend: { display: false } } // só há um conjunto de dados, dispensa legenda
             }
         });
     }
@@ -264,8 +271,9 @@
                 labels: artistas,
                 datasets: [{
                     data: totais,
-                    backgroundColor: ["#e11d2e", "#d9a46c", "#3f8f3a"],
-                    borderWidth: 0
+                    backgroundColor: coresGraficos,
+                    borderColor: "#18181a", // mesma cor do card, separa as fatias
+                    borderWidth: 2
                 }]
             },
             options: {
