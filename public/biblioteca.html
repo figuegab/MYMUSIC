@@ -60,6 +60,7 @@
                 <span>Faixa / Artista</span>
                 <span>Álbum</span>
                 <span>Duração</span>
+                <span>▶</span>
                 <span>♥</span>
             </div>
 
@@ -152,6 +153,7 @@
                     </span>
                     <span class="album-faixa">${musica.album}</span>
                     <span>${formatarDuracao(musica.duracao)}</span>
+                    <a class="botao-play" href="https://open.spotify.com/search/${musica.titulo} ${musica.artista}" target="_blank">▶</a>
                     <button class="${classeCoracao}" onclick="alternarCurtida(${musica.idMusica})">${coracao}</button>
                 </div>
             `;

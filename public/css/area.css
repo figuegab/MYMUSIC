@@ -40,10 +40,10 @@
 
 /* ================= LISTA DE FAIXAS ================= */
 
-/* Cada linha é uma grade de 6 colunas: # | capa | faixa | álbum | duração | coração */
+/* Cada linha é uma grade de 7 colunas: # | capa | faixa | álbum | duração | play | coração */
 .linha-faixa {
   display: grid;
-  grid-template-columns: 40px 56px 1fr 180px 80px 48px;
+  grid-template-columns: 40px 56px 1fr 180px 80px 48px 48px;
   gap: 16px;
   align-items: center;
   background-color: var(--preto-secao4);
@@ -88,6 +88,17 @@
   transform: scale(1.15);
 }
 
+/* Link que abre a pesquisa da música no Spotify */
+.botao-play {
+  color: var(--branco);
+  font-size: 18px;
+  text-align: center;
+}
+
+.botao-play:hover {
+  color: var(--vermelho-claro);
+}
+
 .resumo-curtidas {
   margin-top: 24px;
   color: var(--cinza);
@@ -98,7 +109,7 @@
 @media (max-width: 900px) {
   /* No celular some a coluna do álbum */
   .linha-faixa {
-    grid-template-columns: 28px 48px 1fr 56px 40px;
+    grid-template-columns: 28px 48px 1fr 56px 40px 40px;
   }
 
   .album-faixa,
