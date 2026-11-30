@@ -1,6 +1,6 @@
 # Diário de Prompts — Projeto Individual SPTech 2026.2
 
-**Projeto:** Arquivo Musical (cadastro, login, biblioteca de músicas com curtidas e dashboard)
+**Projeto:** My Music (cadastro, login, biblioteca de músicas com curtidas e dashboard)
 **Repositório:** https://github.com/figuegab/projeto-individual-2026
 **Período registrado:** 24/11/2026 a 30/11/2026
 **Assistente:** Claude Code (VS Code), com os modelos Claude Opus 5.5 (24/11 a 29/11) e Claude Sonnet 5.5 (29/11 a 30/11)

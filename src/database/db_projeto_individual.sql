@@ -36,8 +36,8 @@ insert into musica (titulo, artista, album, duracao, capa) values
 
 -- ======================================================================
 -- DADOS FICTÍCIOS: simulam outros usuários para a dashboard
--- Rodar uma vez só. Os ids começam em 101 para não bater com os
--- usuários criados pela tela de cadastro. Senha de todos: senha@123
+-- Rodar uma vez só, antes de usar a tela de cadastro. Os usuários
+-- fictícios usam os ids de 2 a 7. Senha de todos: senha@123
 -- Os ids das músicas (1 a 6) seguem a ordem do insert acima.
 -- ======================================================================
 
@@ -50,11 +50,11 @@ insert into usuario (id, nome, email, senha) values
 (7, 'Gabriela Nunes', 'gabriela@exemplo.com', MD5('senha@123'));
 
 insert into curtida (fkUsuario, fkMusica) values
-(2, 2), (102, 3), (102, 6),
-(3, 2), (103, 3), (103, 6),
-(4, 1), (104, 2), (104, 3), (104, 5),
-(5, 3), (105, 4), (105, 6),
-(6, 1), (106, 2), (106, 3), (106, 6),
+(2, 2), (2, 3), (2, 6),
+(3, 2), (3, 3), (3, 6),
+(4, 1), (4, 2), (4, 3), (4, 5),
+(5, 3), (5, 4), (5, 6),
+(6, 1), (6, 2), (6, 3), (6, 6),
 (7, 3);
 
 select * from usuario;
@@ -64,7 +64,7 @@ select * from curtida;
 -- ======================================================================
 -- CONSULTAS DAS MODELS (src/models)
 -- Os valores de exemplo ocupam o lugar das variáveis do JavaScript
--- (usuário 101 e música 1). Os comandos que alteram dados estão
+-- (usuário 1 e música 1). Os comandos que alteram dados estão
 -- comentados: para testar um deles, tire o "--" e execute só aquele.
 -- ======================================================================
 
@@ -92,10 +92,10 @@ order by m.idMusica;
 select count(*) as curtiu from curtida where fkUsuario = '1' and fkMusica = '1';
 
 -- curtir
--- insert into curtida (fkUsuario, fkMusica) values (101, 6);
+-- insert into curtida (fkUsuario, fkMusica) values (1, 6);
 
 -- descurtir
--- delete from curtida where fkUsuario = '101' and fkMusica = '6';
+-- delete from curtida where fkUsuario = '1' and fkMusica = '6';
 
 -- =============== dashboardModel.js ===============
 

@@ -6,15 +6,17 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Arquivo Musical | Login</title>
+    <title>My Music | Login</title>
 
     <script src="./js/sessao.js"></script>
+    <!-- voltarAoTopo(), usada no botão do footer -->
+    <script src="./js/home.js"></script>
 
     <!-- home.css: cores, fontes, header e footer (mesma identidade da Home) -->
     <link rel="stylesheet" href="./css/home.css">
     <!-- acesso.css: estilos do formulário (login e, depois, cadastro) -->
     <link rel="stylesheet" href="./css/acesso.css">
-    <link rel="icon" href="./assets/icon/favicon2.ico">
+    <link rel="icon" type="image/png" href="./assets/icon/icone.png">
 </head>
 
 <body>
@@ -23,8 +25,7 @@
     <header class="header">
         <div class="container header-conteudo">
             <a href="index.html" class="marca">
-                <span class="marca-nome">Arquivo Musical</span>
-                <span class="marca-sub">Um projeto pessoal</span>
+                <img class="logo" src="./assets/icon/logo-branca.png" alt="My Music">
             </a>
 
             <nav class="navegacao">
@@ -89,10 +90,10 @@
     <footer class="footer">
         <div class="container footer-conteudo">
             <div>
-                <p class="footer-titulo">Projeto pessoal de música</p>
-                <p class="footer-sub">Três universos musicais · Projeto Individual SPTech 2026.2</p>
+                <img class="logo-rodape" src="./assets/icon/logo-branca.png" alt="My Music">
+                <p class="footer-sub">Projeto Individual SPTech 2026.2</p>
             </div>
-            <a href="index.html" class="link-pequeno">← Voltar para o início</a>
+            <button class="link-pequeno botao-topo" onclick="voltarAoTopo()">Voltar ao topo ↑</button>
         </div>
     </footer>
 
@@ -134,6 +135,7 @@
                 console.log(resposta);
 
                 cardErro.style.display = "block";
+                cardErro.className = "card_erro card_sucesso"; // deixa a caixa verde
 
                 mensagem_erro.innerHTML =
                 "Login realizado com sucesso! Redirecionando para biblioteca";

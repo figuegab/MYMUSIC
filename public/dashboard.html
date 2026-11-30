@@ -5,10 +5,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Arquivo Musical | Dashboard</title>
+    <title>My Music | Dashboard</title>
+
+    <link rel="icon" type="image/png" href="./assets/icon/icone.png" />
 
     <!-- validarSessao() e limparSessao() -->
     <script src="./js/sessao.js"></script>
+    <!-- voltarAoTopo(), usada no botão do footer -->
+    <script src="./js/home.js"></script>
 
     <!-- Chart.js: biblioteca de gráficos (mesma do exemplo do material de apoio) -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -25,8 +29,7 @@
     <header class="header">
         <div class="container header-conteudo">
             <a href="index.html" class="marca">
-                <span class="marca-nome">Arquivo Musical</span>
-                <span class="marca-sub">Um projeto pessoal</span>
+                <img class="logo" src="./assets/icon/logo-branca.png" alt="My Music" />
             </a>
 
             <nav class="navegacao">
@@ -89,9 +92,10 @@
     <footer class="footer">
         <div class="container footer-conteudo">
             <div>
-                <p class="footer-titulo">Projeto pessoal de música</p>
-                <p class="footer-sub">Três universos musicais · Projeto Individual SPTech 2026.2</p>
+                <img class="logo-rodape" src="./assets/icon/logo-branca.png" alt="My Music" />
+                <p class="footer-sub">Projeto Individual SPTech 2026.2</p>
             </div>
+            <button class="link-pequeno botao-topo" onclick="voltarAoTopo()">Voltar ao topo ↑</button>
         </div>
     </footer>
 

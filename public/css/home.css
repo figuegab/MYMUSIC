@@ -218,22 +218,10 @@ a {
   align-items: center;
 }
 
-.marca {
-  display: flex;
-  flex-direction: column;
-  text-transform: uppercase;
-}
-
-.marca-nome {
-  font-weight: 600;
-  letter-spacing: 3px;
-  font-size: 15px;
-}
-
-.marca-sub {
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: var(--cinza);
+/* Logo do cabeçalho: só a altura é fixa, a largura acompanha a proporção */
+.logo {
+  display: block;
+  height: 16px;
 }
 
 .navegacao {
@@ -491,12 +479,11 @@ a {
   align-items: center;
 }
 
-.footer-titulo {
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 12px;
-  font-weight: 600;
-  margin: 0 0 4px;
+/* Logo do rodapé: um pouco menor que a do cabeçalho */
+.logo-rodape {
+  display: block;
+  height: 12px;
+  margin-bottom: 8px;
 }
 
 .footer-sub {
@@ -518,6 +505,11 @@ a {
   .navegacao,
   .divisor {
     display: none;
+  }
+
+  /* No celular a logo diminui para caber ao lado dos botões */
+  .logo {
+    height: 10px;
   }
 
   .hero-conteudo,

@@ -135,6 +135,13 @@
   font-size: 14px;
 }
 
+/* Sucesso: mesma caixa, trocando o vermelho pelo verde.
+   Precisa ficar DEPOIS de .card_erro para substituir as cores */
+.card_sucesso {
+  background-color: rgba(63, 143, 58, 0.15);
+  border-left-color: var(--verde-bandeira);
+}
+
 /* Erro vindo da API */
 #div_erros_login {
   display: none;
