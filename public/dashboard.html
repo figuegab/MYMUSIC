@@ -18,6 +18,7 @@
 </head>
 
 <!-- Ao carregar: confere se está logado e busca os dados -->
+
 <body onload="carregarDashboard()">
 
     <!-- ================= HEADER (área logada) ================= -->
@@ -100,20 +101,6 @@
 
 <script>
 
-    // ---------------------------------------------------------------
-    // DADOS TEMPORÁRIOS — mesmo formato que as rotas vão devolver.
-    // Depois serão substituídos pelos fetch das rotas da dashboard.
-    // ---------------------------------------------------------------
-
-    // Futura rota GET /dashboard/usuario/:idUsuario
-    // (curtidas do usuário logado agrupadas por artista — GROUP BY artista)
-    var dadosUsuario = [
-        { artista: "Playboi Carti", qtdCurtidas: 2, totalSegundos: 374 },
-        { artista: "Michael Jackson", qtdCurtidas: 1, totalSegundos: 365 }
-    ];
-
-    // Futura rota GET /dashboard/ranking
-    // (todas as músicas com o total de curtidas de todos os usuários, da mais curtida para a menos)
     var ranking = [
         { titulo: "Don't Stop 'Til You Get Enough", artista: "Michael Jackson", qtdCurtidas: 5 },
         { titulo: "Sky", artista: "Playboi Carti", qtdCurtidas: 4 },
@@ -123,6 +110,7 @@
         { titulo: "Three Little Birds", artista: "Bob Marley & The Wailers", qtdCurtidas: 1 }
     ];
 
+    let idUsuario = sessionStorage.ID_USUARIO;
     // Cor do texto e das linhas dos gráficos (tema escuro)
     Chart.defaults.color = "#9a9a9a";
 
@@ -132,49 +120,65 @@
     }
 
     function obterDados() {
-        // Por enquanto usa os vetores acima. Depois: dois fetch, um para cada rota.
-        exibirKpis(dadosUsuario);
+        obterTotalMinutos();
+        obterTotalCurtidas();
+        obterArtistaFavorito();
+        // os gráficos ainda usam o vetor "ranking" (próximo passo)
         plotarGraficoMusicas(ranking);
         plotarGraficoArtistas(ranking);
     }
 
-    // Cada artista tem a cor da sua seção na Home
-    function corDoArtista(artista) {
-        if (artista == "Playboi Carti") {
-            return "#e11d2e";   // vermelho (Opium)
-        } else if (artista == "Michael Jackson") {
-            return "#d9a46c";   // areia (Off the Wall)
-        } else {
-            return "#3f8f3a";   // verde (reggae)
-        }
+    function obterTotalMinutos() {
+        fetch(`/dashboard/minutos/${idUsuario}`)
+            .then(function (resposta) {
+                if (resposta.ok) {
+                    resposta.json().then(function (json) {
+                        var totalSegundos = Number(json[0].totalSegundos);
+                        var minutos = Math.round(totalSegundos / 60);
+                        document.getElementById("kpi_minutos").innerHTML = minutos;
+                    });
+                } else {
+                    console.log("Houve um erro ao buscar os minutos!");
+                }
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
     }
 
-    // ---------------------------------------------------------------
-    // KPIs — calculados no front a partir de dadosUsuario
-    // ---------------------------------------------------------------
-    function exibirKpis(dados) {
-        var totalSegundos = 0;
-        var totalCurtidas = 0;
-        var favorito = "—";
-        var maiorTempo = 0;
+    function obterTotalCurtidas() {
+        fetch(`/dashboard/curtidas/${idUsuario}`)
+            .then(function (resposta) {
+                if (resposta.ok) {
+                    resposta.json().then(function (json) {
+                        document.getElementById("kpi_curtidas").innerHTML = json[0].totalCurtidas;
+                    });
+                } else {
+                    console.log("Houve um erro ao buscar as curtidas!");
+                }
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
 
-        // Um único for calcula tudo: soma os tempos, soma as curtidas
-        // e guarda o artista com mais segundos
-        for (var i = 0; i < dados.length; i++) {
-            totalSegundos += dados[i].totalSegundos;
-            totalCurtidas += dados[i].qtdCurtidas;
-
-            if (dados[i].totalSegundos > maiorTempo) {
-                maiorTempo = dados[i].totalSegundos;
-                favorito = dados[i].artista;
-            }
-        }
-
-        var minutos = Math.round(totalSegundos / 60);
-
-        document.getElementById("kpi_minutos").innerHTML = minutos;
-        document.getElementById("kpi_curtidas").innerHTML = totalCurtidas;
-        document.getElementById("kpi_favorito").innerHTML = favorito;
+    function obterArtistaFavorito() {
+        fetch(`/dashboard/favorito/${idUsuario}`)
+            .then(function (resposta) {
+                if (resposta.ok) {
+                    resposta.json().then(function (json) {
+                        // sem curtidas, o vetor vem vazio e o card continua com "—"
+                        if (json.length > 0) {
+                            document.getElementById("kpi_favorito").innerHTML = json[0].artistaFavorito;
+                        }
+                    });
+                } else {
+                    console.log("Houve um erro ao buscar o artista favorito!");
+                }
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
     }
 
     // ---------------------------------------------------------------
@@ -183,13 +187,11 @@
     function plotarGraficoMusicas(dados) {
         var titulos = [];
         var curtidas = [];
-        var cores = [];
 
         // Separa os dados em vetores, como no exemplo do material
         for (var i = 0; i < dados.length; i++) {
             titulos.push(dados[i].titulo);
             curtidas.push(dados[i].qtdCurtidas);
-            cores.push(corDoArtista(dados[i].artista));
         }
 
         var ctx = document.getElementById("grafico_musicas").getContext("2d");
@@ -200,7 +202,7 @@
                 datasets: [{
                     label: "Curtidas",
                     data: curtidas,
-                    backgroundColor: cores
+                    backgroundColor: ["#e11d2e", "#d9a46c", "#3f8f3a"]
                 }]
             },
             options: {
@@ -216,7 +218,6 @@
     function plotarGraficoArtistas(dados) {
         var artistas = [];
         var totais = [];
-        var cores = [];
 
         for (var i = 0; i < dados.length; i++) {
             var posicao = artistas.indexOf(dados[i].artista);
@@ -225,7 +226,6 @@
                 // Primeira vez que o artista aparece: cria a posição dele nos vetores
                 artistas.push(dados[i].artista);
                 totais.push(dados[i].qtdCurtidas);
-                cores.push(corDoArtista(dados[i].artista));
             } else {
                 // Artista já está no vetor: soma as curtidas na posição dele
                 totais[posicao] += dados[i].qtdCurtidas;
@@ -239,7 +239,7 @@
                 labels: artistas,
                 datasets: [{
                     data: totais,
-                    backgroundColor: cores,
+                    backgroundColor: ["#e11d2e", "#d9a46c", "#3f8f3a"],
                     borderWidth: 0
                 }]
             },
