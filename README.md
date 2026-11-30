@@ -20,7 +20,7 @@
 
 ## 01 / Sobre o projeto
 
-O **My Music** é um espaço para compartilhar músicas e conhecer meus artistas favoritos. Quem cria uma conta pode curtir faixas e acompanhar seus números em uma dashboard.
+O **My Music** é um espaço para compartilhar músicas e conhecer meus artistas favoritos. Quem cria uma conta pode curtir faixas, adicionar músicas à biblioteca e acompanhar seus números em uma dashboard.
 
 É o meu **Projeto Individual** do 1º semestre na **SPTech (2026.2)**, feito sobre o template web-data-viz.
 
@@ -31,6 +31,7 @@ O **My Music** é um espaço para compartilhar músicas e conhecer meus artistas
 | **Login** | Autenticação no banco e sessão do usuário com `sessionStorage` |
 | **Biblioteca** | Faixas vindas do banco, com capa, álbum, duração e o botão de curtir |
 | **Dashboard** | Minutos ouvidos, faixas curtidas, artista favorito e gráficos de todos os usuários |
+| **Adicionar música** | Formulário com título, artista, álbum, duração e link da capa, validado em JavaScript. A duração é convertida para segundos |
 
 ---
 
@@ -66,6 +67,10 @@ Este projeto também faz parte da minha trajetória na SPTech. Recomeçar do zer
 
 ![Tela de login](docs/imagens/login.png)
 
+### Adicionar música
+
+![Tela para adicionar música](docs/imagens/adicionar.png)
+
 ### Os números da dashboard
 
 | Indicador | Como é calculado |
@@ -92,13 +97,16 @@ flowchart LR
 
 Exemplo do clique no coração: a página envia a música e o usuário, o controller verifica se a curtida já existe e então o model insere ou apaga o registro. Depois, a lista é buscada de novo.
 
+Ao adicionar uma música, a página valida os campos e calcula `minutos * 60 + segundos`, o controller confere se os dados chegaram e o model faz o `insert`.
+
 ### Rotas da API
 
 | Método | Rota | O que faz |
 |:-:|---|---|
 | POST | `/usuarios/cadastrar` | Cria uma conta |
 | POST | `/usuarios/autenticar` | Faz o login |
-| GET | `/musicas/listar/:idUsuario` | Lista as músicas e marca as curtidas |
+| GET | `/musica/listar/:idUsuario` | Lista as músicas e marca as curtidas |
+| POST | `/musica/cadastrar` | Adiciona uma música |
 | POST | `/curtidas/curtir` | Curte ou descurte uma música |
 | GET | `/dashboard/minutos/:idUsuario` | Tempo total das curtidas |
 | GET | `/dashboard/curtidas/:idUsuario` | Total de curtidas |
@@ -115,7 +123,7 @@ Exemplo do clique no coração: a página envia a música e o usuário, o contro
 │   ├── routes/         # endereços da API
 │   ├── controllers/    # validação e resposta
 │   ├── models/         # comandos SQL
-│   └── database/       # conexão, script e modelagem
+│   └── database/       # conexão, script, consultas e modelagem
 └── docs/               # diário de prompts e imagens
 ```
 
@@ -181,8 +189,8 @@ erDiagram
 Usei o **Claude Code** (Claude Opus 5.5 e Claude Sonnet 5.5) como apoio:
 
 - **Para explicar:** dúvidas, modelagem, erros e planejamento.
-- **Para sugerir:** código que eu apliquei, como nas curtidas e na dashboard.
-- **Para escrever trechos:** páginas e estilos, rota de músicas, script do banco, ajustes de identidade visual e documentação, incluindo este README.
+- **Para sugerir e orientar:** código que eu escrevi ou apliquei, como nas curtidas, na dashboard e no controller, na rota e no JavaScript de adicionar música.
+- **Para escrever trechos:** páginas e estilos, listagem das músicas, model e tela de adicionar música, script do banco, ajustes de identidade visual e documentação, incluindo este README.
 
 O registro está no [Diário de Prompts](docs/DIARIO_DE_PROMPTS.md).
 
