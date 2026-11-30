@@ -53,12 +53,12 @@ Estilo: `var` e `function` (não arrow functions/const/async-await), `.then()/.c
 
 ## Front-end
 
-- `public/` servido estaticamente; páginas HTML com `<script>` inline no final; CSS global em `public/css/estilo.css`.
+- `public/` servido estaticamente; páginas HTML com `<script>` inline no final. CSS: `home.css` (variáveis, fontes, header, footer — carregado em todas as páginas) + `acesso.css` (login/cadastro) ou `area.css` (biblioteca/dashboard). O `estilo.css` do template foi removido.
 - Chamadas à API: `fetch("/recurso/acao", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ campoServer: campoVar }) }).then(function (resposta) { if (resposta.ok) { resposta.json().then(...) } else { resposta.text().then(...) } })`. **Os campos do body terminam em `Server`** e o controller lê exatamente esses nomes.
 - Validação de formulário é feita em JavaScript no HTML, antes do `fetch` (exigência do desafio).
 - Sessão em `sessionStorage` (`ID_USUARIO`, `NOME_USUARIO`, `EMAIL_USUARIO`), gravada no login. Use `sessionStorage.ID_USUARIO` para associar registros ao usuário logado.
-- `public/js/sessao.js`: `validarSessao()` (precisa de `#b_usuario`), `limparSessao()`, `aguardar()`/`finalizarAguardar()` (precisam de `#div_aguardar` e `#div_erros_login`). Páginas logadas chamam `validarSessao()` no `onload`.
-- Login redireciona para `./dashboard/cards.html`.
+- `public/js/sessao.js`: `validarSessao()` (precisa de `#b_usuario`) e `limparSessao()`. Páginas logadas chamam `validarSessao()` no `onload`.
+- Login redireciona para `./biblioteca.html`. A Home não tem funções da biblioteca (curtir etc.); essas ficam só em `biblioteca.html`.
 
 ## Padrões dos materiais de apoio (usar como modelo quando o recurso for pedido)
 
