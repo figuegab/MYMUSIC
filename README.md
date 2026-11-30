@@ -73,8 +73,8 @@ Este projeto também faz parte da minha trajetória na SPTech. Recomeçar do zer
 | **Minutos ouvidos** | Soma da duração das faixas curtidas, convertida de segundos para minutos |
 | **Faixas curtidas** | Contagem das curtidas do usuário |
 | **Artista favorito** | Artista com mais tempo somado nas curtidas |
-| **Músicas mais curtidas** | Gráfico de barras com as curtidas de todos os usuários |
-| **Curtidas por artista** | Gráfico de rosca com o total por artista |
+| **Músicas mais curtidas** | Gráfico de barras com as 12 músicas mais curtidas por todos os usuários |
+| **Curtidas por artista** | Gráfico de rosca com os 6 artistas mais curtidos |
 
 ---
 
