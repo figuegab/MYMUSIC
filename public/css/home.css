@@ -467,6 +467,20 @@ a {
   margin-bottom: 6px;
 }
 
+/* ================= SEÇÃO 06 — GALERIA ================= */
+/* Três fotos lado a lado, com a mesma proporção */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.imagem-hulk {
+  aspect-ratio: 3 / 4;
+  background-color: #262626;
+}
+
 /* ================= FOOTER ================= */
 .footer {
   background-color: #0f0f0f;
@@ -528,6 +542,10 @@ a {
   .grade,
   .grade-invertida,
   .grade-conexao {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria {
     grid-template-columns: 1fr;
   }
 
