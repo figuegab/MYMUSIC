@@ -12,7 +12,7 @@
 ![MySQL](https://img.shields.io/badge/MySQL-0b0b0b?style=for-the-badge&logo=mysql&logoColor=ff4a55)
 ![Chart.js](https://img.shields.io/badge/Chart.js-0b0b0b?style=for-the-badge&logo=chartdotjs&logoColor=ff4a55)
 
-**[Sobre](#01--sobre-o-projeto)** · **[Conexão](#02--minha-conexão-com-a-música)** · **[Telas](#03--o-site)** · **[Arquitetura](#04--arquitetura)** · **[Banco](#05--banco-de-dados)** · **[Como rodar](#06--como-rodar)** · **[IA](#07--uso-de-ia)**
+**[Sobre](#01--sobre-o-projeto)** · **[Conexão](#02--minha-conexão-com-a-música)** · **[ODS](#03--objetivos-da-onu)** · **[Telas](#04--o-site)** · **[Arquitetura](#05--arquitetura)** · **[Banco](#06--banco-de-dados)** · **[Como rodar](#07--como-rodar)** · **[Gratidão](#08--desafio-superação-e-gratidão)** · **[IA](#09--uso-de-ia)**
 
 </div>
 
@@ -23,6 +23,8 @@
 O **My Music** é um espaço para compartilhar músicas e conhecer meus artistas favoritos. Quem cria uma conta pode curtir faixas, adicionar músicas à biblioteca e acompanhar seus números em uma dashboard.
 
 É o meu **Projeto Individual** do 1º semestre na **SPTech (2026.2)**, feito sobre o template web-data-viz.
+
+**Objetivo:** construir um site que apresente o contexto do projeto e meus três principais artistas, com cadastro, login, uma biblioteca em que as pessoas curtem e adicionam músicas e uma dashboard com indicadores, usando um banco de dados em máquina virtual.
 
 | Tela | O que tem |
 |---|---|
@@ -39,9 +41,11 @@ O **My Music** é um espaço para compartilhar músicas e conhecer meus artistas
 
 > A música negra chegou até mim pela minha mãe.
 
-Mulher negra, filha de um homem negro, crescida em comunidade e professora, ela sempre esteve envolvida nas pautas raciais. Foi ela quem me apresentou, desde pequeno, ao samba, ao reggae, à MPB e, principalmente, ao rap.
+Fabiana, minha mãe, é professora e mulher negra, filha de um homem negro baiano e de uma mulher pernambucana. Crescida em comunidade, ela tem a cultura negra e a consciência social correndo nas veias.
 
-Hoje essa cultura vibra nos meus ouvidos todos os dias. Os três artistas do site são formas diferentes dessa mesma raiz:
+Cresci ouvindo samba, reggae, MPB, pagode, rock e, principalmente, rap. Emicida, Racionais MC's, Criolo, Rael, Rashid, Tim Maia, Soweto, Charlie Brown Jr. e tantos outros foram a trilha das faxinas de fim de semana e das viagens de carro para o interior de São Paulo. Através da música, ela me transmitiu os valores dessa cultura: resistência e crítica social e racial.
+
+Playboi Carti, Michael Jackson e Bob Marley são tão diferentes e de épocas tão distintas. O que têm em comum? A música negra.
 
 | Artista | Gêneros | Referência |
 |---|---|---|
@@ -49,11 +53,20 @@ Hoje essa cultura vibra nos meus ouvidos todos os dias. Os três artistas do sit
 | **Michael Jackson** | Pop / Soul / Disco | *Off the Wall* (1979) |
 | **Bob Marley** | Reggae / Mensagem / Resistência | *Legend* (1984) |
 
-Este projeto também faz parte da minha trajetória na SPTech. Recomeçar do zero em uma nova faculdade não foi simples, e nesse caminho perdi o Hulk, meu cachorro, que me mostrou o peso da responsabilidade de me desenvolver. Minha gratidão vai para a minha mãe, para a minha família e para ele.
+Este trabalho é um tributo à cultura negra e, principalmente, à minha mãe. Sem ela, este projeto não existiria.
 
 ---
 
-## 03 / O site
+## 03 / Objetivos da ONU
+
+| ODS | Como se conecta |
+|---|---|
+| **4 · Educação de qualidade** | A meta 4.7 inclui valorizar a diversidade cultural, algo que aprendi com a minha mãe, professora |
+| **10 · Redução das desigualdades** | A meta 10.2 trata da inclusão de todas as pessoas. O site contribui dando espaço e visibilidade à música negra |
+
+---
+
+## 04 / O site
 
 ### Início
 
@@ -67,9 +80,21 @@ Este projeto também faz parte da minha trajetória na SPTech. Recomeçar do zer
 
 ![Tela de login](docs/imagens/login.png)
 
+### Cadastro
+
+![Tela de cadastro](docs/imagens/cadastro.png)
+
+### Biblioteca
+
+![Biblioteca com capas, duração, play e curtidas](docs/imagens/biblioteca.png)
+
 ### Adicionar música
 
 ![Tela para adicionar música](docs/imagens/adicionar.png)
+
+### Dashboard
+
+![Dashboard com indicadores e gráficos](docs/imagens/dashboard.png)
 
 ### Os números da dashboard
 
@@ -83,7 +108,7 @@ Este projeto também faz parte da minha trajetória na SPTech. Recomeçar do zer
 
 ---
 
-## 04 / Arquitetura
+## 05 / Arquitetura
 
 ```mermaid
 flowchart LR
@@ -129,7 +154,7 @@ Ao adicionar uma música, a página valida os campos e calcula `minutos * 60 + s
 
 ---
 
-## 05 / Banco de dados
+## 06 / Banco de dados
 
 Um usuário curte várias músicas, e uma música recebe curtidas de vários usuários. A tabela `curtida` resolve essa relação **N:N**, e a chave primária composta impede curtidas repetidas.
 
@@ -160,7 +185,7 @@ erDiagram
 
 ---
 
-## 06 / Como rodar
+## 07 / Como rodar
 
 **Você precisa de:** Node.js e MySQL.
 
@@ -184,13 +209,31 @@ erDiagram
 
 ---
 
-## 07 / Uso de IA
+## 08 / Desafio, superação e gratidão
+
+**Desafio.** Voltar à SPTech depois de um ano, no segundo semestre de 2026, significou deixar um semestre recém-concluído em outra faculdade e um estágio em TI. Quando hesitei, minha mãe foi a primeira a me garantir apoio. Nesse caminho também perdi o Hulk, meu companheiro por 7 anos, que me ensinou sobre responsabilidade e gratidão.
+
+**Superação.** Chegar até aqui sem desistir, ligando a página, a API e o banco de dados, e concluir o projeto.
+
+**Gratidão.** À minha mãe, ao meu pai, à minha madrasta, à minha vó, à minha irmã, ao meu cunhado (que também é meu professor), a primos, tios, amigos e professores, à Paçoca e ao Hulk.
+
+<p align="center">
+<img src="public/assets/imgs/hulk/hulk-carro.jpg" alt="Hulk e eu no carro" width="32%">
+<img src="public/assets/imgs/hulk/hulk-natal.jpg" alt="Hulk no Natal" width="32%">
+<img src="public/assets/imgs/hulk/hulk-chaveiro.jpg" alt="Plaquinha do Hulk no meu chaveiro" width="32%">
+</p>
+
+<p align="center"><em>Te levarei comigo para sempre, Hulk.</em></p>
+
+---
+
+## 09 / Uso de IA
 
 Usei o **Claude Code** (Claude Opus 5.5 e Claude Sonnet 5.5) como apoio:
 
 - **Para explicar:** dúvidas, modelagem, erros e planejamento.
 - **Para sugerir e orientar:** código que eu escrevi ou apliquei, como nas curtidas, na dashboard e no controller, na rota e no JavaScript de adicionar música.
-- **Para escrever trechos:** páginas e estilos, listagem das músicas, model e tela de adicionar música, script do banco, ajustes de identidade visual e documentação, incluindo este README.
+- **Para escrever trechos:** páginas e estilos, listagem das músicas, model e tela de adicionar música, script do banco, ajustes de identidade visual e documentação, incluindo este README e a revisão da documentação.
 
 O registro está no [Diário de Prompts](docs/DIARIO_DE_PROMPTS.md).
 

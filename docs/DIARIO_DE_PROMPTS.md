@@ -17,6 +17,7 @@
 - Escrevi o controller, a rota e o JavaScript de adicionar música com orientação, e corrigi os erros apontados.
 - Apliquei a linha do botão de play, passada pela IA a partir da minha ideia de usar uma pesquisa no Spotify.
 - Escolhi as músicas do acervo e gerei as logos do projeto.
+- Escrevi a documentação do projeto (contexto, objetivo, justificativa, desafios e agradecimentos) e separei as fotos.
 - Tomei decisões como fazer as páginas antes das rotas, criar uma página separada para adicionar músicas e definir as cores e os limites dos gráficos.
 
 ## Como a IA foi usada
@@ -76,6 +77,9 @@
 | 30/11 | Coluna e estilo do botão de play | `biblioteca.html`, `area.css` |
 | 30/11 | Enxugar e atualizar este diário e o roteiro | `DIARIO_DE_PROMPTS.md`, `ROTEIRO_APRESENTACAO.md` |
 | 30/11 | Atualizar os documentos restantes | `PROMPT_CANVA.md`, `README.md`, `models.sql`, `CLAUDE.md` |
+| 30/11 | Incluir os ODS 4 e 10, escolhidos por mim, no roteiro e no prompt do Canva | `ROTEIRO_APRESENTACAO.md`, `PROMPT_CANVA.md` |
+| 30/11 | Revisar e complementar minha documentação, e atualizar Home, README e apresentação a partir dela | documentação em Word, `index.html`, `home.css`, `README.md`, `ROTEIRO_APRESENTACAO.md`, `PROMPT_CANVA.md`, fotos e capturas |
+| 30/11 | Capturas da biblioteca e da dashboard e inclusão dos detalhes que informei | documentação em Word, `README.md`, `ROTEIRO_APRESENTACAO.md`, `PROMPT_CANVA.md`, `docs/imagens/` |
 
 Parte desses arquivos foi modificada por mim depois.
 
