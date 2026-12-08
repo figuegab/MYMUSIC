@@ -2,7 +2,7 @@
 
 **Projeto:** My Music (cadastro, login, biblioteca com curtidas e play, adição de músicas e dashboard)
 **Repositório:** https://github.com/figuegab/projeto-individual-2026
-**Período registrado:** 24/11/2026 a 30/11/2026
+**Período registrado:** 24/11/2026 a 01/12/2026
 **Assistente:** Claude Code (VS Code), com os modelos Claude Opus 5.5 (24/11 a 29/11) e Claude Sonnet 5.5 (29/11 a 30/11)
 
 ## Minha participação
@@ -80,6 +80,10 @@
 | 30/11 | Incluir os ODS 4 e 10, escolhidos por mim, no roteiro e no prompt do Canva | `ROTEIRO_APRESENTACAO.md`, `PROMPT_CANVA.md` |
 | 30/11 | Revisar e complementar minha documentação, e atualizar Home, README e apresentação a partir dela | documentação em Word, `index.html`, `home.css`, `README.md`, `ROTEIRO_APRESENTACAO.md`, `PROMPT_CANVA.md`, fotos e capturas |
 | 30/11 | Capturas da biblioteca e da dashboard e inclusão dos detalhes que informei | documentação em Word, `README.md`, `ROTEIRO_APRESENTACAO.md`, `PROMPT_CANVA.md`, `docs/imagens/` |
+| 01/12 | Montar os slides em PowerPoint com minhas fotos e capturas, com as falas do roteiro nas notas | apresentação em `.pptx` e PDF, `ROTEIRO_APRESENTACAO.md` |
+| 01/12 | Remover os comentários do código do site | 18 arquivos em `public/`, `src/` e `app.js` |
+| 01/12 | Criar o slide de próximos passos a partir do meu checklist do Trello | apresentação em `.pptx` |
+| 01/12 | Colocar a foto do show na Home | `index.html`, `home.css`, `show.jpg` |
 
 Parte desses arquivos foi modificada por mim depois.
 
